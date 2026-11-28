@@ -10,7 +10,7 @@ export default function WhatsAppFloatButton() {
       href={brandConfig.contact.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat directly with SynXCloud Consultancy Services on WhatsApp"
+      aria-label="Chat directly with SynXcloud Consultancy Services on WhatsApp"
       initial={prefersReduced ? false : { opacity: 0, scale: 0.85, y: 12 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.35, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}

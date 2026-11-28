@@ -102,7 +102,7 @@ export default function IndustriesPage() {
       { name: 'Industries', path: '/industries' }
     ]),
     buildItemListSchema(
-      'Industries Served by SynXCloud',
+      'Industries Served by SynXcloud Consultancy Services',
       industriesData.map((ind) => ({ name: ind.name, path: `/industries/${ind.slug}` }))
     ),
     buildFaqSchema(industriesHubFaqs)
@@ -112,7 +112,7 @@ export default function IndustriesPage() {
     <div className="bg-white text-[#182438]">
       <SEO
         title="Industries We Serve"
-        description="Explore how SynXCloud Consultancy Services delivers web platforms, custom software, and automation across healthcare, education, retail, hospitality, real estate, logistics, financial services, and startups."
+        description="Explore how SynXcloud Consultancy Services delivers web platforms, custom software, and automation across healthcare, education, retail, hospitality, real estate, logistics, financial services, and startups."
         canonicalPath="/industries"
         keywords="healthcare software, retail ecommerce platforms, edtech development, logistics software, real estate web platforms, startup MVP development"
         schema={industriesSchema}
@@ -205,7 +205,7 @@ export default function IndustriesPage() {
       <FAQSection
         eyebrow="Industry Delivery FAQ"
         title="Questions About Customizing Software for Your Sector"
-        subtitle="How SynXCloud tailors portals, booking flows, integrations, and security rules to match industry needs."
+        subtitle="How SynXcloud Consultancy Services tailors portals, booking flows, integrations, and security rules to match industry needs."
         items={industriesHubFaqs}
         imageSrc="/service-tech-faq-illustration.jpg"
         imageAlt="Illustration of an engineer designing sector-tailored software workflows"

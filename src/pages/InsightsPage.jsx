@@ -95,12 +95,12 @@ export default function InsightsPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      name: 'SynXCloud Engineering Insights & Guides',
-      description: 'Articles and technical guides by the SynXCloud Engineering Team.',
+      name: 'SynXcloud Consultancy Services Engineering Insights & Guides',
+      description: 'Articles and technical guides by the SynXcloud Consultancy Services Engineering Team.',
       url: 'https://synxcloud.in/insights',
       publisher: {
         '@type': 'Organization',
-        name: 'SynXCloud Consultancy Services'
+        name: 'SynXcloud Consultancy Services'
       }
     },
     buildBreadcrumbSchema([
@@ -117,7 +117,7 @@ export default function InsightsPage() {
     <div className="bg-white text-[#182438]">
       <SEO
         title="Insights & Engineering Guides"
-        description="Practical guides on custom software development, practical AI automation, web performance, technical SEO, and cloud architecture from SynXCloud Consultancy Services."
+        description="Practical guides on custom software development, practical AI automation, web performance, technical SEO, and cloud architecture from SynXcloud Consultancy Services."
         canonicalPath="/insights"
         keywords="software engineering guides, AI automation insights, Core Web Vitals, technical SEO, e-commerce checkout UX, cloud maintenance"
         schema={insightsSchema}
@@ -134,7 +134,7 @@ export default function InsightsPage() {
                 Practical perspectives on software, web engineering &amp; growth
               </h1>
               <p className="text-base sm:text-lg text-[#64748B] leading-relaxed">
-                Articles and technical notes written by the SynXCloud Engineering Team to help business leaders and founders make sound technology decisions.
+                Articles and technical notes written by the SynXcloud Consultancy Services Engineering Team to help business leaders and founders make sound technology decisions.
               </p>
             </div>
           </Reveal>
@@ -224,7 +224,7 @@ export default function InsightsPage() {
                 Want practical engineering advice for your roadmap?
               </h2>
               <p className="text-sm text-[#64748B] mt-1">
-                Talk directly with the SynXCloud Engineering Team about software architecture, websites, AI workflows, or cloud infrastructure.
+                Talk directly with the SynXcloud Consultancy Services Engineering Team about software architecture, websites, AI workflows, or cloud infrastructure.
               </p>
             </div>
             <Link to="/contact" className="btn-primary w-full sm:w-auto justify-center flex-shrink-0">

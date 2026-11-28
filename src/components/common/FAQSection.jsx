@@ -14,7 +14,7 @@ export default function FAQSection({
   items = [],
   accordionKey,
   imageSrc = '/faq-illustration.jpg',
-  imageAlt = 'Illustration of a SynXCloud specialist reviewing frequently asked questions',
+  imageAlt = 'Illustration of a SynXcloud Consultancy Services specialist reviewing frequently asked questions',
   ctaTitle = 'Still have a specific question?',
   ctaSubtitle = 'Speak directly with our team about your project.',
   ctaLabel = 'Ask Our Team',

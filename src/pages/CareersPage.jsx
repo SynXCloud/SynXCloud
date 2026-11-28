@@ -118,7 +118,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const URL_REGEX = /^https?:\/\/.+/i;
 
 const CAREERS_GREETINGS = [
-  'Ready to grow your career with the SynXCloud team?',
+  'Ready to grow your career with the SynXcloud Consultancy Services team?',
   'Actively hiring BDE, Telecaller, Engineering & Design talent.',
   'Share your profile — founders review every application personally.'
 ];
@@ -228,7 +228,7 @@ export default function CareersPage() {
       user_name: formData.fullName.trim(),
       user_email: formData.email.trim(),
       phone: formData.phone.trim() || 'Not provided',
-      subject: `SynXCloud Careers Application — ${formData.role}`,
+      subject: `SynXcloud Consultancy Services Careers Application — ${formData.role}`,
       message: [
         `Applicant Name: ${formData.fullName.trim()}`,
         `Email: ${formData.email.trim()}`,
@@ -274,7 +274,7 @@ export default function CareersPage() {
     <div className="bg-white text-[#182438]">
       <SEO
         title="Careers & Talent Opportunities"
-        description="Explore BDE, Telecaller, software engineering, UI/UX design, cloud, and digital growth opportunities at SynXCloud Consultancy Services (remote from West Bengal, India)."
+        description="Explore BDE, Telecaller, software engineering, UI/UX design, cloud, and digital growth opportunities at SynXcloud Consultancy Services (remote from West Bengal, India)."
         canonicalPath="/careers"
         schema={schema}
       />
@@ -285,7 +285,7 @@ export default function CareersPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                Careers at SynXCloud Consultancy Services
+                Careers at SynXcloud Consultancy Services
               </p>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#142B4A] tracking-tight leading-[1.13]">
                 Grow your career across software, design &amp; client partnerships
@@ -426,7 +426,7 @@ export default function CareersPage() {
                 statusBadge="Talent & Hiring Desk"
                 badgeLabel="We're Hiring"
                 imageSrc="/careers-talent-host.png"
-                imageAlt="Friendly SynXCloud hiring lead welcoming job applicants"
+                imageAlt="Friendly SynXcloud Consultancy Services hiring lead welcoming job applicants"
                 greetings={CAREERS_GREETINGS}
                 customGreeting={
                   formData.role
@@ -791,7 +791,7 @@ export default function CareersPage() {
                   Working With Us
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#142B4A]">
-                  What working at SynXCloud looks like
+                  What working at SynXcloud Consultancy Services looks like
                 </h2>
               </div>
             </Reveal>
@@ -799,7 +799,7 @@ export default function CareersPage() {
             <MobileAutoCarousel
               items={culturePillars}
               keyExtractor={(item) => item.title}
-              ariaLabel="What working at SynXCloud looks like"
+              ariaLabel="What working at SynXcloud Consultancy Services looks like"
               itemWidthClass="w-[270px]"
               renderItem={(item, idx) => <CulturePillarCard item={item} idx={idx} />}
             />

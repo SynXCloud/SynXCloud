@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://synxcloud.in';
 export const DEFAULT_OG_IMAGE = '/synxcloud-logo-og.png';
 export const DEFAULT_KEYWORDS =
-  'SynXCloud Consultancy Services, software development India, custom software, web development, mobile app development, AI workflow automation, e-commerce development, cloud DevOps, technical SEO';
+  'SynXcloud Consultancy Services, software development India, custom software, web development, mobile app development, AI workflow automation, e-commerce development, cloud DevOps, technical SEO';
 
 export function buildBreadcrumbSchema(items) {
   return {

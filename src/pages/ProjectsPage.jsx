@@ -120,9 +120,9 @@ export default function ProjectsPage() {
     <div className="bg-white text-[#182438]">
       <SEO
         title="Our Work & Portfolio"
-        description="Explore SynXCloud Consultancy Services' selected work, internal projects, and product demonstrations across web development, e-commerce, healthcare, SaaS, and retail."
+        description="Explore SynXcloud Consultancy Services' selected work, internal projects, and product demonstrations across web development, e-commerce, healthcare, SaaS, and retail."
         canonicalPath="/projects"
-        keywords="SynXCloud portfolio, software case studies, e-commerce projects, AI projects, web platform demonstrations"
+        keywords="SynXcloud Consultancy Services portfolio, software case studies, e-commerce projects, AI projects, web platform demonstrations"
         schema={projectsSchema}
       />
 

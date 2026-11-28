@@ -1,5 +1,5 @@
 // Insights / Blog editorial articles (Phase 4.H)
-// Authored strictly by verified SynXCloud Engineering Team — no fabricated individual personas.
+// Authored strictly by verified SynXcloud Consultancy Services Engineering Team — no fabricated individual personas.
 
 export const insightCategories = [
   "All",
@@ -18,7 +18,7 @@ export const insightsData = [
     category: "Software Development",
     image: "/insights/custom-software-vs-saas.jpg",
     imageAlt: "Software engineers reviewing system architecture diagrams on a laptop in a modern office",
-    author: "SynXCloud Engineering Team",
+    author: "SynXcloud Consultancy Services Engineering Team",
     authorRole: "Product & Architecture Practice",
     publishedDate: "2026-11-05",
     updatedDate: "2026-11-18",
@@ -58,7 +58,7 @@ export const insightsData = [
     category: "AI & Automation",
     image: "/insights/practical-ai-automation.jpg",
     imageAlt: "Engineer reviewing structured API workflow automation logs on an ultrawide display",
-    author: "SynXCloud Engineering Team",
+    author: "SynXcloud Consultancy Services Engineering Team",
     authorRole: "Automation & Applied Systems",
     publishedDate: "2026-10-22",
     updatedDate: "2026-11-12",
@@ -92,7 +92,7 @@ export const insightsData = [
     category: "SEO and Digital Growth",
     image: "/insights/technical-seo-core-web-vitals.jpg",
     imageAlt: "Web developer analyzing website performance and Core Web Vitals metrics on a laptop",
-    author: "SynXCloud Engineering Team",
+    author: "SynXcloud Consultancy Services Engineering Team",
     authorRole: "Web Performance & Search Engineering",
     publishedDate: "2026-10-10",
     updatedDate: "2026-11-15",
@@ -126,7 +126,7 @@ export const insightsData = [
     category: "Digital Transformation",
     image: "/insights/global-web-cloud-delivery.jpg",
     imageAlt: "Senior software engineer collaborating over an international video engineering call",
-    author: "SynXCloud Engineering Team",
+    author: "SynXcloud Consultancy Services Engineering Team",
     authorRole: "Cloud & Global Delivery",
     publishedDate: "2026-09-28",
     updatedDate: "2026-11-08",
@@ -158,7 +158,7 @@ export const insightsData = [
     category: "Web Development",
     image: "/insights/mobile-ecommerce-checkout.jpg",
     imageAlt: "UX specialist testing a responsive mobile e-commerce checkout flow on a smartphone",
-    author: "SynXCloud Engineering Team",
+    author: "SynXcloud Consultancy Services Engineering Team",
     authorRole: "Commerce & UX Engineering",
     publishedDate: "2026-09-14",
     updatedDate: "2026-11-02",
@@ -190,7 +190,7 @@ export const insightsData = [
     category: "Cloud Computing",
     image: "/insights/post-launch-cloud-maintenance.jpg",
     imageAlt: "DevOps engineer monitoring cloud uptime metrics and deployment pipelines across dual monitors",
-    author: "SynXCloud Engineering Team",
+    author: "SynXcloud Consultancy Services Engineering Team",
     authorRole: "Cloud & Reliability Practice",
     publishedDate: "2026-08-30",
     updatedDate: "2026-10-28",

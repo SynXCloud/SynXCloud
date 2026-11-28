@@ -122,7 +122,7 @@ export default function AboutPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
-      name: 'About SynXCloud Consultancy Services',
+      name: 'About SynXcloud Consultancy Services',
       url: `${SITE_URL}/about`,
       mainEntity: {
         '@type': 'Organization',
@@ -151,10 +151,10 @@ export default function AboutPage() {
   return (
     <div className="bg-white text-[#182438]">
       <SEO
-        title="About SynXCloud Consultancy Services"
-        description="Learn about SynXCloud Consultancy Services—operating from Kolkata, West Bengal, India to deliver custom software, web development, AI automation, and cloud solutions worldwide."
+        title="About SynXcloud Consultancy Services"
+        description="Learn about SynXcloud Consultancy Services—operating from Kolkata, West Bengal, India to deliver custom software, web development, AI automation, and cloud solutions worldwide."
         canonicalPath="/about"
-        keywords="About SynXCloud, Karan Purkait, Shuvadeep Mondal, Puskar Roy, Kolkata software consultancy, West Bengal software development"
+        keywords="About SynXcloud Consultancy Services, Karan Purkait, Shuvadeep Mondal, Puskar Roy, Kolkata software consultancy, West Bengal software development"
         schema={aboutSchema}
       />
 
@@ -164,13 +164,13 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <Reveal className="lg:col-span-7 space-y-5">
               <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                About SynXCloud Consultancy Services
+                About SynXcloud Consultancy Services
               </p>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#142B4A] tracking-tight leading-[1.13]">
                 Your technology partner for digital transformation and business growth
               </h1>
               <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl">
-                Operating from West Bengal, India, SynXCloud Consultancy Services partners with startups, SMEs, and established organizations worldwide to design and engineer dependable websites, custom software, mobile applications, AI workflows, and cloud systems.
+                Operating from West Bengal, India, SynXcloud Consultancy Services partners with startups, SMEs, and established organizations worldwide to design and engineer dependable websites, custom software, mobile applications, AI workflows, and cloud systems.
               </p>
 
               <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -326,7 +326,7 @@ export default function AboutPage() {
               </Reveal>
               <div className="p-6 sm:p-7">
                 <h3 className="font-display text-xl font-bold text-[#142B4A] mb-4">
-                  Why businesses partner with SynXCloud
+                  Why businesses partner with SynXcloud Consultancy Services
                 </h3>
                 <ul className="space-y-3.5">
                   {WHY_WORK_WITH_US.map((point) => (
@@ -355,7 +355,7 @@ export default function AboutPage() {
                   Founding Team
                 </h2>
                 <p className="text-sm sm:text-base text-[#64748B] mt-2">
-                  SynXCloud Consultancy Services is led directly by its founders across engineering, systems architecture, and delivery operations.
+                  SynXcloud Consultancy Services is led directly by its founders across engineering, systems architecture, and delivery operations.
                 </p>
               </div>
               <Link
@@ -403,7 +403,7 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3.5">
               <Link to="/contact" className="btn-accent w-full sm:w-auto justify-center px-7 py-3.5">
-                <span>Contact SynXCloud</span>
+                <span>Contact SynXcloud Consultancy Services</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link

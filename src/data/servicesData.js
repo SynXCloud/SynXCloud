@@ -10,12 +10,12 @@ export const servicesData = [
     homeFeatured: true,
     seoTitle: "Custom Website Development Services & Corporate Web Design",
     metaDescription:
-      "Responsive corporate websites, web portals, and custom web applications engineered for speed, accessibility, and search visibility by SynXCloud Consultancy Services.",
+      "Responsive corporate websites, web portals, and custom web applications engineered for speed, accessibility, and search visibility by SynXcloud Consultancy Services.",
     heroHeadline: "Custom websites engineered for clarity, speed, and conversion",
     heroSubtitle:
       "We design and build responsive business websites and web portals that communicate credibility, load rapidly across devices, and turn visitors into qualified enquiries.",
     introduction:
-      "Your website shapes how prospective buyers, partners, and enterprise teams judge your organization within seconds. Rather than forcing your brand into bloated off-the-shelf themes, SynXCloud builds custom web platforms with clean information architecture, semantic HTML, and fast frontends.",
+      "Your website shapes how prospective buyers, partners, and enterprise teams judge your organization within seconds. Rather than forcing your brand into bloated off-the-shelf themes, SynXcloud Consultancy Services builds custom web platforms with clean information architecture, semantic HTML, and fast frontends.",
     problemsSolved: [
       "Slow, template-heavy websites that fail Core Web Vitals and lose mobile visitors",
       "Broken responsive layouts or confusing navigation that hides core service offerings",
@@ -88,12 +88,12 @@ export const servicesData = [
     homeFeatured: true,
     seoTitle: "Custom Software Development Company | SaaS & Business Systems",
     metaDescription:
-      "Bespoke web applications, SaaS platforms, REST APIs, and internal business software developed by SynXCloud Consultancy Services for growing teams worldwide.",
+      "Bespoke web applications, SaaS platforms, REST APIs, and internal business software developed by SynXcloud Consultancy Services for growing teams worldwide.",
     heroHeadline: "Bespoke software engineered around your operational workflows",
     heroSubtitle:
       "We build maintainable web applications, multi-user SaaS platforms, API integrations, and internal management systems tailored to how your business works.",
     introduction:
-      "When spreadsheets, disconnected SaaS subscriptions, and manual handoffs slow down daily operations, custom software creates a lasting operational advantage. SynXCloud engineers clean backend services, structured databases, and intuitive interfaces built specifically around your requirements.",
+      "When spreadsheets, disconnected SaaS subscriptions, and manual handoffs slow down daily operations, custom software creates a lasting operational advantage. SynXcloud Consultancy Services engineers clean backend services, structured databases, and intuitive interfaces built specifically around your requirements.",
     problemsSolved: [
       "Manual data re-entry across disconnected spreadsheets and legacy tools",
       "Rigid commercial software that forces teams into awkward operational workarounds",
@@ -166,7 +166,7 @@ export const servicesData = [
     homeFeatured: true,
     seoTitle: "Mobile App Development Company | iOS, Android & React Native",
     metaDescription:
-      "Cross-platform iOS and Android mobile application development using React Native and Flutter, paired with scalable APIs from SynXCloud Consultancy Services.",
+      "Cross-platform iOS and Android mobile application development using React Native and Flutter, paired with scalable APIs from SynXcloud Consultancy Services.",
     heroHeadline: "Reliable iOS and Android applications built for everyday usability",
     heroSubtitle:
       "We engineer cross-platform mobile apps with clean interfaces, dependable backend synchronization, and streamlined store deployment.",
@@ -249,7 +249,7 @@ export const servicesData = [
     heroSubtitle:
       "We connect modern language models, document parsing, and rule-based automation directly into your existing tools with clear human oversight.",
     introduction:
-      "Automation only creates value when it is dependable, auditable, and tailored to real bottlenecks. Rather than bolting on generic chat widgets, SynXCloud analyzes where your team spends repetitive manual hours and builds grounded automation pipelines with validation and fallback safeguards.",
+      "Automation only creates value when it is dependable, auditable, and tailored to real bottlenecks. Rather than bolting on generic chat widgets, SynXcloud Consultancy Services analyzes where your team spends repetitive manual hours and builds grounded automation pipelines with validation and fallback safeguards.",
     problemsSolved: [
       "Manual copying of enquiry, invoice, or form data between email, CRM, and spreadsheets",
       "Slow initial triage of inbound support tickets and customer requests",
@@ -322,12 +322,12 @@ export const servicesData = [
     homeFeatured: true,
     seoTitle: "E-commerce Website Development & Custom Online Storefronts",
     metaDescription:
-      "Fast, mobile-first custom e-commerce storefronts, catalog filtering, checkout workflows, and payment gateway integrations by SynXCloud.",
+      "Fast, mobile-first custom e-commerce storefronts, catalog filtering, checkout workflows, and payment gateway integrations by SynXcloud Consultancy Services.",
     heroHeadline: "Streamlined online storefronts built for fast browsing and checkout",
     heroSubtitle:
       "We design and develop custom e-commerce platforms with crisp merchandising, intuitive filtering, and dependable payment integrations.",
     introduction:
-      "Online shoppers abandon slow pages and confusing checkout flows within moments. SynXCloud engineers fast, mobile-first storefronts and retail commerce systems that highlight your products clearly and make purchasing effortless.",
+      "Online shoppers abandon slow pages and confusing checkout flows within moments. SynXcloud Consultancy Services engineers fast, mobile-first storefronts and retail commerce systems that highlight your products clearly and make purchasing effortless.",
     problemsSolved: [
       "Cluttered storefront templates that bury product photography and key details",
       "Slow catalog filtering and multi-step checkouts causing drop-offs on mobile",
@@ -400,7 +400,7 @@ export const servicesData = [
     homeFeatured: false,
     seoTitle: "UI/UX Design Services for Web Apps, SaaS & Mobile Products",
     metaDescription:
-      "User-centered wireframing, design systems, and interface design for SaaS products, corporate websites, and mobile apps by SynXCloud Consultancy Services.",
+      "User-centered wireframing, design systems, and interface design for SaaS products, corporate websites, and mobile apps by SynXcloud Consultancy Services.",
     heroHeadline: "Interfaces designed for clarity, trust, and effortless navigation",
     heroSubtitle:
       "We turn complex product requirements into clear user flows, structured design systems, and accessible interfaces ready for engineering.",
@@ -455,7 +455,7 @@ export const servicesData = [
     relatedProjectSlugs: ["titan-gym", "safe-alert", "stylekart"],
     faqs: [
       {
-        q: "Can we engage SynXCloud for UI/UX design before committing to full development?",
+        q: "Can we engage SynXcloud Consultancy Services for UI/UX design before committing to full development?",
         a: "Yes. Many clients begin with a focused discovery and UI/UX design sprint to validate screens and user flows first."
       },
       {
@@ -473,12 +473,12 @@ export const servicesData = [
     homeFeatured: true,
     seoTitle: "Cloud & DevOps Consulting Services | AWS, CI/CD & Infrastructure",
     metaDescription:
-      "Cloud deployment architecture, Docker containerization, CI/CD automation, and reliable hosting management by SynXCloud Consultancy Services.",
+      "Cloud deployment architecture, Docker containerization, CI/CD automation, and reliable hosting management by SynXcloud Consultancy Services.",
     heroHeadline: "Dependable cloud infrastructure and automated deployment pipelines",
     heroSubtitle:
       "We help businesses deploy applications securely, automate build and release workflows, and keep production environments predictable and cost-aware.",
     introduction:
-      "Reliable software depends on clean deployment and hosting practices. Whether you are moving an application off fragile shared hosting, containerizing services with Docker, or setting up automated CI/CD pipelines on AWS or managed cloud platforms, SynXCloud builds practical infrastructure without unnecessary complexity.",
+      "Reliable software depends on clean deployment and hosting practices. Whether you are moving an application off fragile shared hosting, containerizing services with Docker, or setting up automated CI/CD pipelines on AWS or managed cloud platforms, SynXcloud Consultancy Services builds practical infrastructure without unnecessary complexity.",
     problemsSolved: [
       "Manual FTP or ad-hoc server deployments that cause avoidable downtime",
       "Missing environment separation between staging and production",
@@ -552,7 +552,7 @@ export const servicesData = [
     heroSubtitle:
       "We align targeted acquisition campaigns, fast landing pages, and clean analytics tracking so your marketing budget connects directly to business leads.",
     introduction:
-      "Paid and organic campaigns underperform when visitors land on slow, unfocused pages with unclear messaging. SynXCloud bridges marketing and web engineering—pairing targeted campaign strategy with high-clarity landing pages and accurate conversion tracking.",
+      "Paid and organic campaigns underperform when visitors land on slow, unfocused pages with unclear messaging. SynXcloud Consultancy Services bridges marketing and web engineering—pairing targeted campaign strategy with high-clarity landing pages and accurate conversion tracking.",
     problemsSolved: [
       "Ad clicks sending visitors to generic homepages that fail to convert",
       "Unclear attribution making it hard to tell which campaigns produce real leads",
@@ -620,12 +620,12 @@ export const servicesData = [
     homeFeatured: false,
     seoTitle: "Technical SEO & Search Engine Optimization Services",
     metaDescription:
-      "Technical SEO audits, Core Web Vitals optimization, international site structure, and structured data implementation by SynXCloud Consultancy Services.",
+      "Technical SEO audits, Core Web Vitals optimization, international site structure, and structured data implementation by SynXcloud Consultancy Services.",
     heroHeadline: "Technical SEO and content architecture built for sustainable search growth",
     heroSubtitle:
       "We fix crawlability bottlenecks, optimize Core Web Vitals, implement structured data, and organize pages around real buyer search intent.",
     introduction:
-      "Long-term search visibility comes from helpful, well-structured pages backed by solid technical execution—not keyword stuffing or shortcuts. SynXCloud combines frontend performance engineering with intentional keyword-to-URL architecture.",
+      "Long-term search visibility comes from helpful, well-structured pages backed by solid technical execution—not keyword stuffing or shortcuts. SynXcloud Consultancy Services combines frontend performance engineering with intentional keyword-to-URL architecture.",
     problemsSolved: [
       "Pages failing to rank or index properly due to missing canonicals, metadata, or crawl blockers",
       "Poor mobile Core Web Vitals hurting search experience and organic visibility",
@@ -693,12 +693,12 @@ export const servicesData = [
     homeFeatured: false,
     seoTitle: "Website Maintenance, Security Updates & Technical Support Services",
     metaDescription:
-      "Ongoing website maintenance, dependency updates, uptime monitoring, bug fixes, and technical support from SynXCloud Consultancy Services.",
+      "Ongoing website maintenance, dependency updates, uptime monitoring, bug fixes, and technical support from SynXcloud Consultancy Services.",
     heroHeadline: "Ongoing technical care to keep your website fast, secure, and dependable",
     heroSubtitle:
       "We handle routine updates, security patches, uptime monitoring, backups, and feature refinements so your internal team stays focused on the business.",
     introduction:
-      "Every live website or web application evolves over time—frameworks release security updates, third-party APIs change, and your business needs new pages or adjustments. SynXCloud provides structured post-launch maintenance so small issues never turn into unexpected outages.",
+      "Every live website or web application evolves over time—frameworks release security updates, third-party APIs change, and your business needs new pages or adjustments. SynXcloud Consultancy Services provides structured post-launch maintenance so small issues never turn into unexpected outages.",
     problemsSolved: [
       "Websites neglected after launch until forms break or dependencies become vulnerable",
       "Slow turnaround when urgent layout bugs or content updates are needed",

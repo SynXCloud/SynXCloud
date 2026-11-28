@@ -108,24 +108,37 @@ export default function HomePage() {
     <div className="bg-white text-[#182438]">
       <SEO
         title="Global Software Development & Digital Transformation Partner"
-        description="SynXCloud Consultancy Services in Kolkata, West Bengal builds custom software, websites, mobile applications, AI automation, and cloud infrastructure for businesses in India and worldwide."
+        description="SynXcloud Consultancy Services in Kolkata, West Bengal builds custom software, websites, mobile applications, AI automation, and cloud infrastructure for businesses in India and worldwide."
         canonicalPath="/"
-        keywords="SynXCloud Consultancy Services, software development company Kolkata, software development West Bengal, custom software development India, web development company, mobile app development, AI workflow automation, cloud DevOps"
+        keywords="SynXcloud Consultancy Services, software development company Kolkata, software development West Bengal, custom software development India, web development company, mobile app development, AI workflow automation, cloud DevOps"
         schema={homeSchema}
       />
 
       {/* 1. Hero Section */}
-      <section className="relative overflow-x-clip bg-gradient-to-br from-white via-[#F9FBFF] to-[#EEF5FF] -mt-20 pt-25 sm:pt-32 lg:pt-34 pb-10 sm:pb-16 lg:pb-20">
+      <section className="relative overflow-x-clip bg-gradient-to-br from-white via-[#F6FAFF] to-[#EAF2FF] -mt-20 pt-23 sm:pt-32 lg:pt-34 pb-10 sm:pb-16 lg:pb-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_38%,rgba(59,130,246,0.11),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(37,99,235,0.12),transparent_52%),radial-gradient(circle_at_78%_38%,rgba(59,130,246,0.11),transparent_55%)]"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-5 sm:gap-y-7 lg:gap-x-8 lg:gap-y-5 items-center">
-            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end space-y-5 sm:space-y-6">
-              <h1 className="font-display text-[1.9rem] sm:text-4xl lg:text-[2.6rem] xl:text-[2.95rem] font-extrabold text-[#142B4A] tracking-tight leading-[1.15] sm:leading-[1.14] max-w-[560px]">
-                <span className="block">
+            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end text-center lg:text-left space-y-3.5 sm:space-y-5 lg:space-y-6">
+              {/* Eye-catching mobile & tablet trust badge (hidden on lg desktop to keep desktop crisp) */}
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:hidden flex justify-center"
+              >
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-[#BFDBFE] shadow-[0_6px_18px_-6px_rgba(37,99,235,0.22)] text-[11px] font-bold tracking-wide text-[#142B4A]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
+                  <span>Custom Software &middot; Web &middot; AI &middot; Cloud</span>
+                </span>
+              </motion.div>
+
+              <h1 className="font-display text-[1.72rem] min-[400px]:text-[1.92rem] sm:text-4xl lg:text-[2.6rem] xl:text-[2.95rem] font-extrabold text-[#142B4A] tracking-tight leading-[1.15] sm:leading-[1.14] max-w-[350px] sm:max-w-[560px] mx-auto lg:mx-0">
+                <span className="lg:block">
                   {LINE_ONE_WORDS.map((word, idx) => (
                     <motion.span
                       key={word}
@@ -136,14 +149,14 @@ export default function HomePage() {
                         delay: prefersReduced ? 0 : 0.05 + idx * 0.055,
                         ease: [0.22, 1, 0.36, 1]
                       }}
-                      className="inline-block mr-[0.26em] last:mr-0"
+                      className="inline-block mr-[0.25em] lg:last:mr-0"
                     >
                       {word}
                     </motion.span>
                   ))}
                 </span>
 
-                <span className="block">
+                <span className="lg:block">
                   {LINE_TWO_WORDS.map((word, idx) => (
                     <motion.span
                       key={word}
@@ -154,7 +167,7 @@ export default function HomePage() {
                         delay: prefersReduced ? 0 : 0.22 + idx * 0.06,
                         ease: [0.22, 1, 0.36, 1]
                       }}
-                      className="inline-block mr-[0.26em]"
+                      className="inline-block mr-[0.25em]"
                     >
                       {word}
                     </motion.span>
@@ -209,30 +222,32 @@ export default function HomePage() {
                 initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: prefersReduced ? 0 : 0.44, ease: [0.22, 1, 0.36, 1] }}
-                className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-xl"
+                className="text-sm sm:text-lg text-[#64748B] leading-relaxed max-w-md sm:max-w-xl mx-auto lg:mx-0 pt-0.5"
               >
-                From custom software and modern websites to AI automation and cloud infrastructure, SynXCloud helps businesses turn technology into meaningful progress.
+                From custom software and modern websites to AI automation and cloud infrastructure, SynXcloud Consultancy Services helps businesses turn technology into meaningful progress.
               </motion.p>
 
               <motion.div
                 initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: prefersReduced ? 0 : 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1"
+                className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 pt-1"
               >
                 <Link
                   to="/contact"
-                  className="btn-primary group w-full sm:w-auto justify-center shadow-sm hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(37,99,235,0.42)] transition-all duration-200"
+                  className="btn-primary group w-full sm:w-auto justify-center !px-3 !py-2.5 sm:!px-5 sm:!py-3 text-[12.5px] sm:text-sm whitespace-nowrap shadow-[0_10px_24px_-8px_rgba(20,43,74,0.35)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(37,99,235,0.42)] transition-all duration-200"
                 >
-                  <span>Discuss Your Project</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <span className="sm:hidden">Discuss Project</span>
+                  <span className="hidden sm:inline">Discuss Your Project</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-1 flex-shrink-0" />
                 </Link>
                 <Link
                   to="/projects"
-                  className="btn-secondary group w-full sm:w-auto justify-center hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-10px_rgba(20,43,74,0.18)] transition-all duration-200"
+                  className="btn-secondary group w-full sm:w-auto justify-center !px-3 !py-2.5 sm:!px-5 sm:!py-3 text-[12.5px] sm:text-sm whitespace-nowrap bg-white/95 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-10px_rgba(20,43,74,0.18)] transition-all duration-200"
                 >
-                  <span>Explore Our Work</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#2563EB] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span className="sm:hidden">Explore Work</span>
+                  <span className="hidden sm:inline">Explore Our Work</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2563EB] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
                 </Link>
               </motion.div>
             </div>
@@ -256,7 +271,7 @@ export default function HomePage() {
                       delay: prefersReduced ? 0 : 0.6 + idx * 0.08,
                       ease: [0.22, 1, 0.36, 1]
                     }}
-                    className="group flex items-center sm:items-start gap-2.5 rounded-xl p-3 sm:p-2 sm:-ml-2 bg-white/80 sm:bg-transparent border border-slate-200/70 sm:border-transparent transition-colors hover:bg-white/90"
+                    className="group flex items-center sm:items-start gap-3 sm:gap-2.5 rounded-xl px-3.5 py-3 sm:p-2 sm:-ml-2 bg-white/95 sm:bg-transparent border border-slate-200/80 sm:border-transparent shadow-[0_6px_18px_-10px_rgba(15,23,42,0.12)] sm:shadow-none transition-all hover:border-[#2563EB]/45 sm:hover:border-transparent hover:bg-white"
                   >
                     <span className="w-8 h-8 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE]/80 text-[#2563EB] flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:bg-[#2563EB] group-hover:text-white group-hover:scale-105">
                       <Icon className="w-4 h-4" />
@@ -296,7 +311,7 @@ export default function HomePage() {
 
               <div className="lg:col-span-7 space-y-4 text-base text-[#64748B] leading-relaxed">
                 <p>
-                  <strong className="text-[#142B4A] font-semibold">SynXCloud Consultancy Services</strong> is a software development and digital transformation consultancy partnering with startups, SMEs, and established organizations across global markets.
+                  <strong className="text-[#142B4A] font-semibold">SynXcloud Consultancy Services</strong> is a software development and digital transformation consultancy partnering with startups, SMEs, and established organizations across global markets.
                 </p>
                 <p>
                   Operating from West Bengal, India, we combine custom engineering, thoughtful UI/UX design, practical AI automation, and cloud operations to build websites and software products that work reliably in the real world.
@@ -391,13 +406,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Why Choose SynXCloud */}
+      {/* 4. Why Choose SynXcloud Consultancy Services */}
       <section className="bg-[#F6F8FB] border-y border-slate-200/80 py-12 sm:py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <Reveal className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
               <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                Why Choose SynXCloud
+                Why Choose SynXcloud Consultancy Services
               </p>
               <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#142B4A] tracking-tight leading-tight">
                 Focused on maintainable software and genuine partnership
@@ -613,7 +628,7 @@ export default function HomePage() {
                 </h2>
 
                 <p className="text-base text-[#64748B] leading-relaxed">
-                  Operating remotely from West Bengal, India, SynXCloud collaborates with startups, SMEs, and growing enterprises worldwide through overlapping communication windows, transparent sprint tracking, and flexible project models.
+                  Operating remotely from West Bengal, India, SynXcloud Consultancy Services collaborates with startups, SMEs, and growing enterprises worldwide through overlapping communication windows, transparent sprint tracking, and flexible project models.
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">

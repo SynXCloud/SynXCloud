@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Sparkles, CheckCircle2 } from 'lucide-react';
 
 const GREETING_MESSAGES = [
-  'Namaste! Welcome to SynXCloud Consultancy Services.',
+  'Namaste! Welcome to SynXcloud Consultancy Services.',
   'Tell us about your website, app, or automation idea.',
   'Direct founder-led technical consultation within 1 business day.'
 ];
@@ -14,7 +14,7 @@ export default function ContactWelcomeCard({
   statusBadge = 'Client Consultation Desk',
   badgeLabel = 'Namaste',
   imageSrc = '/contact-welcome-host.png',
-  imageAlt = 'Friendly SynXCloud client coordinator welcoming visitors with a Namaste greeting',
+  imageAlt = 'Friendly SynXcloud Consultancy Services client coordinator welcoming visitors with a Namaste greeting',
   greetings = GREETING_MESSAGES,
   customGreeting,
   footerText = 'Global Remote Delivery · IST Desk',
@@ -47,7 +47,7 @@ export default function ContactWelcomeCard({
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       onClick={() => setBowCount((c) => c + 1)}
       className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFC] to-white shadow-sm cursor-pointer group"
-      title="SynXCloud Client Concierge"
+      title="SynXcloud Consultancy Services Client Concierge"
     >
       {/* Top Status & Greeting Pill */}
       <div className="relative z-10 px-5 pt-5 pb-2 flex items-center justify-between gap-2">

@@ -125,7 +125,7 @@ export default function ProjectEnquiryForm({ initialService = '', initialPackage
       user_name: formData.fullName.trim(),
       user_email: formData.email.trim(),
       phone: formData.phone.trim() || 'Not provided',
-      subject: `SynXCloud Enquiry (${formData.country}) — ${formData.service}`,
+      subject: `SynXcloud Consultancy Services Enquiry (${formData.country}) — ${formData.service}`,
       message: [
         `Full Name: ${formData.fullName.trim()}`,
         `Business Email: ${formData.email.trim()}`,

@@ -102,12 +102,12 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           to="/"
-          aria-label="SynXCloud Consultancy Services Home"
+          aria-label="SynXcloud Consultancy Services Home"
           className="flex items-center flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md transition-transform duration-200 hover:opacity-95"
         >
           <img
             src={brandConfig.logo}
-            alt="SynXCloud Consultancy Services"
+            alt="SynXcloud Consultancy Services"
             className="h-9 sm:h-10 xl:h-11 w-auto object-contain"
           />
         </Link>

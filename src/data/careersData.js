@@ -1,4 +1,4 @@
-// Careers data for SynXCloud Consultancy Services
+// Careers data for SynXcloud Consultancy Services
 // Includes engineering, design, SEO, Business Development (BDE), Telecalling, and internship tracks.
 
 export const roleDepartments = [
@@ -61,7 +61,7 @@ export const roleTracks = [
     status: "Actively Hiring",
     isBusinessTrack: true,
     summary:
-      "Handle outbound and inbound discovery calls with prospective business owners, explain SynXCloud web/app/SEO packages clearly, update call logs, and book consultation slots.",
+      "Handle outbound and inbound discovery calls with prospective business owners, explain SynXcloud Consultancy Services web/app/SEO packages clearly, update call logs, and book consultation slots.",
     skills: [
       "Outbound & Inbound Calling",
       "Lead Qualification",

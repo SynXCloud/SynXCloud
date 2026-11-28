@@ -54,7 +54,7 @@ export default function ServiceDetailPage() {
       description: service.metaDescription,
       provider: {
         '@type': 'Organization',
-        name: 'SynXCloud Consultancy Services',
+        name: 'SynXcloud Consultancy Services',
         url: 'https://synxcloud.in'
       },
       areaServed: ['US', 'GB', 'CA', 'AU', 'AE', 'IN', 'SG', 'DE'],
@@ -229,7 +229,7 @@ export default function ServiceDetailPage() {
               Interactive Solution Blueprint
             </p>
             <h2 className="font-display text-3xl font-extrabold text-[#142B4A]">
-              How SynXCloud engineers {service.shortTitle.toLowerCase()} solutions
+              How SynXcloud Consultancy Services engineers {service.shortTitle.toLowerCase()} solutions
             </h2>
             <p className="text-sm sm:text-base text-[#64748B] mt-2">
               Select a solution pillar below to inspect architectural standards and primary tools.
@@ -471,7 +471,7 @@ export default function ServiceDetailPage() {
       <FAQSection
         eyebrow={`${service.shortTitle} FAQ`}
         title="Frequently Asked Questions"
-        subtitle={`Common questions businesses ask before starting a ${service.shortTitle.toLowerCase()} engagement with SynXCloud.`}
+        subtitle={`Common questions businesses ask before starting a ${service.shortTitle.toLowerCase()} engagement with SynXcloud Consultancy Services.`}
         items={service.faqs}
         accordionKey={service.slug}
         imageSrc={SERVICE_FAQ_ILLUSTRATIONS[service.slug] || '/service-tech-faq-illustration.jpg'}

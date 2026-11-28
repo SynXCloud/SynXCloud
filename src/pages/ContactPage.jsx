@@ -51,7 +51,7 @@ export default function ContactPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      name: 'Contact SynXCloud Consultancy Services',
+      name: 'Contact SynXcloud Consultancy Services',
       url: `${SITE_URL}/contact`
     },
     buildBreadcrumbSchema([
@@ -64,9 +64,9 @@ export default function ContactPage() {
     <div className="bg-white text-[#182438]">
       <SEO
         title="Contact & Get a Quote"
-        description="Contact SynXCloud to discuss your website, custom software, mobile app, or digital marketing project. Request a quotation or write to info@synxcloud.in."
+        description="Contact SynXcloud Consultancy Services to discuss your website, custom software, mobile app, or digital marketing project. Request a quotation or write to info@synxcloud.in."
         canonicalPath="/contact"
-        keywords="contact SynXCloud, software project quote, custom software consultation, WhatsApp consultation"
+        keywords="contact SynXcloud Consultancy Services, software project quote, custom software consultation, WhatsApp consultation"
         schema={contactSchema}
       />
 
@@ -76,7 +76,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB] mb-2.5">
-                Contact SynXCloud
+                Contact SynXcloud Consultancy Services
               </p>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#142B4A] tracking-tight leading-[1.12] mb-3">
                 Let&apos;s plan your next software or digital project

@@ -25,7 +25,7 @@ export const industriesData = [
     faqImage: "/service-tech-faq-illustration.jpg",
     seoTitle: "Healthcare Software & Patient Portal Development Services",
     metaDescription:
-      "Custom healthcare web portals, appointment scheduling systems, and clinic workflow software engineered with privacy-conscious design by SynXCloud Consultancy Services.",
+      "Custom healthcare web portals, appointment scheduling systems, and clinic workflow software engineered with privacy-conscious design by SynXcloud Consultancy Services.",
     headline: "Clear, dependable digital systems for clinics and healthcare providers",
     summary:
       "We help clinics, diagnostic centers, and digital health teams streamline appointment scheduling, patient intake, and internal coordination through calm, accessible software.",
@@ -103,7 +103,7 @@ export const industriesData = [
     faqImage: "/service-tech-faq-illustration.jpg",
     seoTitle: "Education Web Portals & EdTech Software Development",
     metaDescription:
-      "Custom educational websites, student portals, course platforms, and administrative web tools built by SynXCloud Consultancy Services.",
+      "Custom educational websites, student portals, course platforms, and administrative web tools built by SynXcloud Consultancy Services.",
     headline: "Accessible learning platforms and institutional web portals",
     summary:
       "We design and develop intuitive websites, admissions portals, and learning management tools for training institutes, edtech startups, and academic organizations.",
@@ -180,7 +180,7 @@ export const industriesData = [
     faqImage: "/packages-faq-illustration.jpg",
     seoTitle: "Retail & E-commerce Software Development Services",
     metaDescription:
-      "Custom online storefronts, self-checkout prototypes, and retail operations tools built by SynXCloud Consultancy Services.",
+      "Custom online storefronts, self-checkout prototypes, and retail operations tools built by SynXcloud Consultancy Services.",
     headline: "Fast digital commerce and smarter retail customer experiences",
     summary:
       "From boutique online storefronts to scan-and-pay retail tools, we help retail brands sell smoothly online and streamline in-store checkout workflows.",
@@ -257,7 +257,7 @@ export const industriesData = [
     faqImage: "/service-growth-faq-illustration.jpg",
     seoTitle: "Hospitality & Booking Platform Development Services",
     metaDescription:
-      "Custom accommodation booking websites, property directories, and guest reservation platforms developed by SynXCloud Consultancy Services.",
+      "Custom accommodation booking websites, property directories, and guest reservation platforms developed by SynXcloud Consultancy Services.",
     headline: "Direct booking experiences that showcase properties with clarity",
     summary:
       "We build responsive accommodation websites, stay marketplaces, and event booking portals that help hospitality brands attract direct reservations.",
@@ -411,7 +411,7 @@ export const industriesData = [
     faqImage: "/service-ai-cloud-faq-illustration.jpg",
     seoTitle: "Logistics & Resource Coordination Software Development",
     metaDescription:
-      "Custom dispatch portals, surplus redistribution workflows, and operational tracking web apps by SynXCloud Consultancy Services.",
+      "Custom dispatch portals, surplus redistribution workflows, and operational tracking web apps by SynXcloud Consultancy Services.",
     headline: "Organized coordination platforms for dispatch and resource movement",
     summary:
       "We build structured tracking portals, pickup scheduling interfaces, and partner coordination tools that replace fragmented phone calls and spreadsheets.",
@@ -563,9 +563,9 @@ export const industriesData = [
     heroImage: "/insights/post-launch-cloud-maintenance.jpg",
     heroImageAlt: "Startup engineer monitoring live production build pipeline and application uptime",
     faqImage: "/service-tech-faq-illustration.jpg",
-    seoTitle: "Startup MVP & Product Engineering Partner | SynXCloud",
+    seoTitle: "Startup MVP & Product Engineering Partner | SynXcloud Consultancy Services",
     metaDescription:
-      "Launch-ready MVP development, UI/UX design, and scalable web/mobile engineering for startups worldwide from SynXCloud Consultancy Services.",
+      "Launch-ready MVP development, UI/UX design, and scalable web/mobile engineering for startups worldwide from SynXcloud Consultancy Services.",
     headline: "Move from product concept to launch-ready software without technical shortcuts",
     summary:
       "We partner with early-stage founders and growing startups to scope practical MVPs, design crisp user experiences, and ship maintainable web and mobile products.",
@@ -622,7 +622,7 @@ export const industriesData = [
         a: "By scoping strictly around the core user loop—instead of building non-essential edge features early—founders typically launch a clean V1 within 4–8 weeks depending on complexity."
       },
       {
-        q: "Will we be locked into SynXCloud if we hire an in-house CTO later?",
+        q: "Will we be locked into SynXcloud Consultancy Services if we hire an in-house CTO later?",
         a: "Never. We write readable code in mainstream stacks (React, Node.js, Python, PostgreSQL) inside your GitHub repository with clear documentation for any future team."
       },
       {

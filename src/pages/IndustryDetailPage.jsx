@@ -44,7 +44,7 @@ export default function IndustryDetailPage() {
         description={industry.metaDescription}
         canonicalPath={`/industries/${industry.slug}`}
         ogImage={industry.heroImage}
-        keywords={`${industry.name} software development, ${industry.headline}, SynXCloud Consultancy Services`}
+        keywords={`${industry.name} software development, ${industry.headline}, SynXcloud Consultancy Services`}
         schema={schema}
       />
 
@@ -284,7 +284,7 @@ export default function IndustryDetailPage() {
               Planning a {industry.name.toLowerCase()} digital project?
             </h2>
             <p className="text-sm sm:text-base text-slate-300 mb-7 max-w-xl mx-auto">
-              Reach out to SynXCloud Consultancy Services to review your goals and timeline.
+              Reach out to SynXcloud Consultancy Services to review your goals and timeline.
             </p>
             <Link
               to={`/contact?service=${industry.relatedServices?.[0] || 'custom-software-development'}`}

@@ -172,7 +172,7 @@ export const projectsData = [
     ],
     techStack: ["Electron", "React", "Node.js", "Multi-LLM / Ollama", "Desktop · Web · Mobile"],
     scopeNote:
-      "Open Source Product — Built by SynXCloud across desktop stealth application, tryimposter.site web platform, and mobile companion.",
+      "Open Source Product — Built by SynXcloud Consultancy Services across desktop stealth application, tryimposter.site web platform, and mobile companion.",
     liveUrl: "https://www.tryimposter.site",
     liveLabel: "Visit tryimposter.site"
   }

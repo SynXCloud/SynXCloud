@@ -24,12 +24,12 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link
               to="/"
-              aria-label="SynXCloud Consultancy Services Home"
+              aria-label="SynXcloud Consultancy Services Home"
               className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
             >
               <img
                 src={brandConfig.logo}
-                alt="SynXCloud Consultancy Services"
+                alt="SynXcloud Consultancy Services"
                 className="h-11 sm:h-12 w-auto object-contain"
               />
             </Link>
@@ -79,7 +79,7 @@ export default function Footer() {
                 href={brandConfig.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="SynXCloud Consultancy Services on LinkedIn"
+                aria-label="SynXcloud Consultancy Services on LinkedIn"
                 className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#2563EB] text-white flex items-center justify-center transition-colors"
               >
                 <LinkedinIcon size={16} />
@@ -88,7 +88,7 @@ export default function Footer() {
                 href={brandConfig.socials.facebook}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="SynXCloud Consultancy Services on Facebook"
+                aria-label="SynXcloud Consultancy Services on Facebook"
                 className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#2563EB] text-white flex items-center justify-center transition-colors"
               >
                 <FacebookIcon size={16} />
@@ -97,7 +97,7 @@ export default function Footer() {
                 href={brandConfig.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with SynXCloud on WhatsApp"
+                aria-label="Chat with SynXcloud Consultancy Services on WhatsApp"
                 className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold transition-colors"
               >
                 <WhatsAppIcon size={15} />

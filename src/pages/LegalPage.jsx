@@ -7,7 +7,7 @@ export function PrivacyPolicyPage() {
     <div className="bg-white text-[#172033]">
       <SEO
         title="Privacy Policy"
-        description="SynXCloud Privacy Policy describing how enquiry details and website communications are handled."
+        description="SynXcloud Consultancy Services Privacy Policy describing how enquiry details and website communications are handled."
         canonicalPath="/privacy-policy"
       />
 
@@ -78,7 +78,7 @@ export function TermsPage() {
     <div className="bg-white text-[#172033]">
       <SEO
         title="Terms & Conditions"
-        description="Terms and conditions governing use of the SynXCloud website and general service enquiries."
+        description="Terms and conditions governing use of the SynXcloud Consultancy Services website and general service enquiries."
         canonicalPath="/terms-and-conditions"
       />
 
@@ -107,7 +107,7 @@ export function TermsPage() {
               2. Intellectual Property
             </h2>
             <p className="text-[#64748B]">
-              All branding, text, and original showcase assets published on {brandConfig.website} belong to SynXCloud unless otherwise noted. Ownership of custom client deliverables is governed by the specific project agreement executed for that engagement.
+              All branding, text, and original showcase assets published on {brandConfig.website} belong to SynXcloud Consultancy Services unless otherwise noted. Ownership of custom client deliverables is governed by the specific project agreement executed for that engagement.
             </p>
           </div>
 

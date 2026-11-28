@@ -149,7 +149,7 @@ export function DeliveryMethodologyExplorer() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       {/* Left Interactive Stage Selector */}
-      <div className="lg:col-span-5 space-y-3" role="tablist" aria-label="SynXCloud delivery stages">
+      <div className="lg:col-span-5 space-y-3" role="tablist" aria-label="SynXcloud Consultancy Services delivery stages">
         {METHODOLOGY_STAGES.map((stage) => {
           const isSelected = stage.id === activeId;
           const StageIcon = stage.icon;

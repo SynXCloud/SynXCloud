@@ -23,7 +23,7 @@ export default function ProjectDetailPage() {
       url: `https://synxcloud.in/projects/${project.slug}`,
       creator: {
         '@type': 'Organization',
-        name: 'SynXCloud Consultancy Services',
+        name: 'SynXcloud Consultancy Services',
         url: 'https://synxcloud.in'
       },
       keywords: project.techStack.join(', ')

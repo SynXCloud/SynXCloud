@@ -59,9 +59,9 @@ function buildRouteEntries() {
       path: '/',
       title: 'Global Software Development & Digital Transformation Partner',
       description:
-        'SynXCloud Consultancy Services in Kolkata, West Bengal builds custom software, websites, mobile applications, AI automation, and cloud infrastructure for businesses in India and worldwide.',
+        'SynXcloud Consultancy Services in Kolkata, West Bengal builds custom software, websites, mobile applications, AI automation, and cloud infrastructure for businesses in India and worldwide.',
       keywords:
-        'SynXCloud Consultancy Services, software development company Kolkata, software development West Bengal, custom software development India, web development company, mobile app development, AI workflow automation, cloud DevOps',
+        'SynXcloud Consultancy Services, software development company Kolkata, software development West Bengal, custom software development India, web development company, mobile app development, AI workflow automation, cloud DevOps',
       schema: [
         {
           '@context': 'https://schema.org',
@@ -100,7 +100,7 @@ function buildRouteEntries() {
       path: '/services',
       title: 'Software, Web, Mobile, AI & Cloud Consultancy Services',
       description:
-        "Explore SynXCloud Consultancy Services' 10 core practices: web development, custom software, mobile apps, AI automation, e-commerce, UI/UX design, cloud & DevOps, digital marketing, SEO, and website maintenance.",
+        "Explore SynXcloud Consultancy Services' 10 core practices: web development, custom software, mobile apps, AI automation, e-commerce, UI/UX design, cloud & DevOps, digital marketing, SEO, and website maintenance.",
       keywords:
         'web development services, custom software engineering, mobile app development, AI workflow automation, e-commerce development, UI/UX design, cloud DevOps, SEO services',
       schema: [
@@ -109,7 +109,7 @@ function buildRouteEntries() {
           { name: 'Services', path: '/services' }
         ]),
         buildItemListSchema(
-          'SynXCloud Consultancy Services Portfolio',
+          'SynXcloud Consultancy Services Portfolio',
           servicesData.map((s) => ({ name: s.title, path: `/services/${s.slug}` }))
         ),
         buildFaqSchema(servicesHubFaqs)
@@ -119,7 +119,7 @@ function buildRouteEntries() {
       path: '/packages',
       title: 'Project Packages & Website Maintenance Plans',
       description:
-        "Explore SynXCloud Consultancy Services' build packages for websites, e-commerce, and custom software alongside monthly website maintenance and cloud support plans.",
+        "Explore SynXcloud Consultancy Services' build packages for websites, e-commerce, and custom software alongside monthly website maintenance and cloud support plans.",
       keywords: 'web development packages, custom software pricing, website maintenance plans, cloud support retainers',
       schema: [
         buildBreadcrumbSchema([
@@ -133,7 +133,7 @@ function buildRouteEntries() {
       path: '/industries',
       title: 'Industries We Serve',
       description:
-        'Explore how SynXCloud Consultancy Services delivers web platforms, custom software, and automation across healthcare, education, retail, hospitality, real estate, logistics, financial services, and startups.',
+        'Explore how SynXcloud Consultancy Services delivers web platforms, custom software, and automation across healthcare, education, retail, hospitality, real estate, logistics, financial services, and startups.',
       keywords:
         'healthcare software, retail ecommerce platforms, edtech development, logistics software, real estate web platforms, startup MVP development',
       schema: [
@@ -142,7 +142,7 @@ function buildRouteEntries() {
           { name: 'Industries', path: '/industries' }
         ]),
         buildItemListSchema(
-          'Industries Served by SynXCloud',
+          'Industries Served by SynXcloud Consultancy Services',
           industriesData.map((ind) => ({ name: ind.name, path: `/industries/${ind.slug}` }))
         ),
         buildFaqSchema(industriesHubFaqs)
@@ -160,7 +160,7 @@ function buildRouteEntries() {
           { name: 'Global Delivery Model', path: '/global' }
         ]),
         buildItemListSchema(
-          'Global Markets Served Remotely by SynXCloud',
+          'Global Markets Served Remotely by SynXcloud Consultancy Services',
           locationsData.map((loc) => ({ name: loc.country, path: `/locations/${loc.slug}` }))
         ),
         buildFaqSchema(globalDeliveryFaqs)
@@ -170,8 +170,8 @@ function buildRouteEntries() {
       path: '/projects',
       title: 'Our Work & Portfolio',
       description:
-        "Explore SynXCloud Consultancy Services' selected work, internal projects, and product demonstrations across web development, e-commerce, healthcare, SaaS, and retail.",
-      keywords: 'SynXCloud portfolio, software case studies, e-commerce projects, AI projects, web platform demonstrations',
+        "Explore SynXcloud Consultancy Services' selected work, internal projects, and product demonstrations across web development, e-commerce, healthcare, SaaS, and retail.",
+      keywords: 'SynXcloud Consultancy Services portfolio, software case studies, e-commerce projects, AI projects, web platform demonstrations',
       schema: [
         buildBreadcrumbSchema([
           { name: 'Home', path: '/' },
@@ -185,15 +185,15 @@ function buildRouteEntries() {
     },
     {
       path: '/about',
-      title: 'About SynXCloud Consultancy Services',
+      title: 'About SynXcloud Consultancy Services',
       description:
-        'Learn about SynXCloud Consultancy Services—operating from Kolkata, West Bengal, India to deliver custom software, web development, AI automation, and cloud solutions worldwide.',
-      keywords: 'About SynXCloud, Karan Purkait, Shuvadeep Mondal, Puskar Roy, Kolkata software consultancy, West Bengal software development',
+        'Learn about SynXcloud Consultancy Services—operating from Kolkata, West Bengal, India to deliver custom software, web development, AI automation, and cloud solutions worldwide.',
+      keywords: 'About SynXcloud Consultancy Services, Karan Purkait, Shuvadeep Mondal, Puskar Roy, Kolkata software consultancy, West Bengal software development',
       schema: [
         {
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
-          name: 'About SynXCloud Consultancy Services',
+          name: 'About SynXcloud Consultancy Services',
           url: `${SITE_URL}/about`,
           mainEntity: {
             '@type': 'Organization',
@@ -223,7 +223,7 @@ function buildRouteEntries() {
       path: '/careers',
       title: 'Careers & Talent Opportunities',
       description:
-        'Explore BDE, Telecaller, software engineering, UI/UX design, cloud, and digital growth opportunities at SynXCloud Consultancy Services (remote from West Bengal, India).',
+        'Explore BDE, Telecaller, software engineering, UI/UX design, cloud, and digital growth opportunities at SynXcloud Consultancy Services (remote from West Bengal, India).',
       schema: buildBreadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: 'Careers', path: '/careers' }
@@ -233,19 +233,19 @@ function buildRouteEntries() {
       path: '/insights',
       title: 'Insights & Engineering Guides',
       description:
-        'Practical guides on custom software development, practical AI automation, web performance, technical SEO, and cloud architecture from SynXCloud Consultancy Services.',
+        'Practical guides on custom software development, practical AI automation, web performance, technical SEO, and cloud architecture from SynXcloud Consultancy Services.',
       keywords:
         'software engineering guides, AI automation insights, Core Web Vitals, technical SEO, e-commerce checkout UX, cloud maintenance',
       schema: [
         {
           '@context': 'https://schema.org',
           '@type': 'Blog',
-          name: 'SynXCloud Engineering Insights & Guides',
-          description: 'Articles and technical guides by the SynXCloud Engineering Team.',
+          name: 'SynXcloud Consultancy Services Engineering Insights & Guides',
+          description: 'Articles and technical guides by the SynXcloud Consultancy Services Engineering Team.',
           url: `${SITE_URL}/insights`,
           publisher: {
             '@type': 'Organization',
-            name: 'SynXCloud Consultancy Services'
+            name: 'SynXcloud Consultancy Services'
           }
         },
         buildBreadcrumbSchema([
@@ -262,13 +262,13 @@ function buildRouteEntries() {
       path: '/contact',
       title: 'Contact & Get a Quote',
       description:
-        'Contact SynXCloud to discuss your website, custom software, mobile app, or digital marketing project. Request a quotation or write to info@synxcloud.in.',
-      keywords: 'contact SynXCloud, software project quote, custom software consultation, WhatsApp consultation',
+        'Contact SynXcloud Consultancy Services to discuss your website, custom software, mobile app, or digital marketing project. Request a quotation or write to info@synxcloud.in.',
+      keywords: 'contact SynXcloud Consultancy Services, software project quote, custom software consultation, WhatsApp consultation',
       schema: [
         {
           '@context': 'https://schema.org',
           '@type': 'ContactPage',
-          name: 'Contact SynXCloud Consultancy Services',
+          name: 'Contact SynXcloud Consultancy Services',
           url: `${SITE_URL}/contact`
         },
         buildBreadcrumbSchema([
@@ -280,12 +280,12 @@ function buildRouteEntries() {
     {
       path: '/privacy-policy',
       title: 'Privacy Policy',
-      description: 'SynXCloud Privacy Policy describing how enquiry details and website communications are handled.'
+      description: 'SynXcloud Consultancy Services Privacy Policy describing how enquiry details and website communications are handled.'
     },
     {
       path: '/terms-and-conditions',
       title: 'Terms & Conditions',
-      description: 'Terms and conditions governing use of the SynXCloud website and general service enquiries.'
+      description: 'Terms and conditions governing use of the SynXcloud Consultancy Services website and general service enquiries.'
     }
   ];
 
@@ -303,7 +303,7 @@ function buildRouteEntries() {
           description: service.metaDescription,
           provider: {
             '@type': 'Organization',
-            name: 'SynXCloud Consultancy Services',
+            name: 'SynXcloud Consultancy Services',
             url: SITE_URL
           },
           areaServed: ['Kolkata', 'West Bengal', 'India', 'US', 'GB', 'CA', 'AU', 'AE', 'SG', 'DE'],
@@ -325,7 +325,7 @@ function buildRouteEntries() {
       title: industry.seoTitle,
       description: industry.metaDescription,
       ogImage: industry.heroImage,
-      keywords: `${industry.name} software development, ${industry.headline}, SynXCloud Consultancy Services`,
+      keywords: `${industry.name} software development, ${industry.headline}, SynXcloud Consultancy Services`,
       schema: [
         buildBreadcrumbSchema([
           { name: 'Home', path: '/' },
@@ -367,7 +367,7 @@ function buildRouteEntries() {
           url: `${SITE_URL}/projects/${project.slug}`,
           creator: {
             '@type': 'Organization',
-            name: 'SynXCloud Consultancy Services',
+            name: 'SynXcloud Consultancy Services',
             url: SITE_URL
           },
           keywords: project.techStack.join(', ')
@@ -388,7 +388,7 @@ function buildRouteEntries() {
       description: article.metaDescription,
       ogType: 'article',
       ogImage: article.image,
-      keywords: `${article.category}, ${article.title}, SynXCloud Insights`,
+      keywords: `${article.category}, ${article.title}, SynXcloud Consultancy Services Insights`,
       schema: [
         {
           '@context': 'https://schema.org',
@@ -401,7 +401,7 @@ function buildRouteEntries() {
           author: { '@type': 'Organization', name: article.author },
           publisher: {
             '@type': 'Organization',
-            name: 'SynXCloud Consultancy Services',
+            name: 'SynXcloud Consultancy Services',
             logo: { '@type': 'ImageObject', url: `${SITE_URL}/synxcloud-logo-og.png` }
           },
           mainEntityOfPage: `${SITE_URL}/insights/${article.slug}`
@@ -420,7 +420,7 @@ function buildRouteEntries() {
     path: '/404',
     outFile: '404.html',
     title: 'Page Not Found',
-    description: 'The requested page could not be found on SynXCloud Consultancy Services.',
+    description: 'The requested page could not be found on SynXcloud Consultancy Services.',
     noindex: true
   });
 
@@ -431,8 +431,8 @@ function renderHtml(templateHtml, entry) {
   const normalizedPath = entry.path.startsWith('/') ? entry.path : `/${entry.path}`;
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
   const fullTitle = entry.title
-    ? `${entry.title} | SynXCloud Consultancy Services`
-    : 'SynXCloud Consultancy Services | Global Software Development & Digital Solutions';
+    ? `${entry.title} | SynXcloud Consultancy Services`
+    : 'SynXcloud Consultancy Services | Global Software Development & Digital Solutions';
   const rawOg = entry.ogImage || DEFAULT_OG_IMAGE;
   const resolvedImage = rawOg.startsWith('http')
     ? rawOg

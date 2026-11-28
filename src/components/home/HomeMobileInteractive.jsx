@@ -107,7 +107,7 @@ export function MobileSnapServices({ services }) {
 
 /**
  * Interactive auto-cycling numbered spotlight card for mobile text highlights
- * (Why Choose SynXCloud & How We Partner), breaking marquee monotony.
+ * (Why Choose SynXcloud Consultancy Services & How We Partner), breaking marquee monotony.
  */
 export function MobileSpotlightTabs({
   items,

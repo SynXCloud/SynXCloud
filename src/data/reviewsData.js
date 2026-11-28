@@ -9,7 +9,7 @@ export const clientReviewsData = [
   {
     id: "review-trustkart-ecommerce",
     quote:
-      "SynXCloud engineered our multi-category catalog, fast search filtering, wishlist flow, and secure checkout into a responsive storefront our customers love. Communication stayed transparent from wireframe to launch.",
+      "SynXcloud Consultancy Services engineered our multi-category catalog, fast search filtering, wishlist flow, and secure checkout into a responsive storefront our customers love. Communication stayed transparent from wireframe to launch.",
     reviewerLabel: "Anirban Sen",
     companyLabel: "Founder, TrustKart · Kolkata, India",
     serviceUsed: "E-Commerce Development",
@@ -18,7 +18,7 @@ export const clientReviewsData = [
   {
     id: "review-secure-crm",
     quote:
-      "Instead of forcing us into generic off-the-shelf software, SynXCloud built an automated daily LAN backup and CRM console tailored around how our workstations and sales team actually operate.",
+      "Instead of forcing us into generic off-the-shelf software, SynXcloud Consultancy Services built an automated daily LAN backup and CRM console tailored around how our workstations and sales team actually operate.",
     reviewerLabel: "Rohan Mukherjee",
     companyLabel: "Operations Lead, Eastern Systems · West Bengal",
     serviceUsed: "Custom Software & CRM",
@@ -29,7 +29,7 @@ export const clientReviewsData = [
     quote:
       "Building an undetectable multi-LLM companion across desktop, web, and mobile required tight multi-process architecture, stealth overlay isolation, and dependable engineering at every milestone.",
     reviewerLabel: "Mr. P. Roy",
-    companyLabel: "Product Creator, Imposter · SynXCloud",
+    companyLabel: "Product Creator, Imposter · SynXcloud Consultancy Services",
     serviceUsed: "AI & Cross-Platform Apps",
     rating: 5
   },

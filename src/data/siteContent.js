@@ -1,11 +1,11 @@
 // Global brand identity, verified company facts, positioning, and core homepage sections
 
 export const brandConfig = {
-  companyName: "SynXCloud Consultancy Services",
-  shortName: "SynXCloud",
+  companyName: "SynXcloud Consultancy Services",
+  shortName: "SynXcloud",
   positioningTagline: "Your Technology Partner for Digital Transformation and Business Growth.",
   description:
-    "SynXCloud Consultancy Services is a software development and digital transformation consultancy operating from West Bengal, India, partnering remotely with startups, SMEs, and established businesses worldwide.",
+    "SynXcloud Consultancy Services is a software development and digital transformation consultancy operating from West Bengal, India, partnering remotely with startups, SMEs, and established businesses worldwide.",
   website: "https://synxcloud.in",
   logo: "/synxcloud-logo.png",
   logoIcon: "/synxcloud-icon.png",
@@ -15,7 +15,7 @@ export const brandConfig = {
     phone: "+91 9932840217",
     whatsappClean: "919932840217",
     whatsappUrl:
-      "https://wa.me/919932840217?text=Hello%20SynXCloud%20Consultancy%20Services%2C%20I%20would%20like%20to%20discuss%20a%20project.",
+      "https://wa.me/919932840217?text=Hello%20SynXcloud%20Consultancy%20Services%2C%20I%20would%20like%20to%20discuss%20a%20project.",
     location: "West Bengal, India",
     globalReach: "Serving businesses worldwide through remote development partnerships.",
     responseExpectation:
@@ -193,7 +193,7 @@ export const approachPrinciples = [
 
 export const homeFaqs = [
   {
-    q: "What services does SynXCloud Consultancy Services provide?",
+    q: "What services does SynXcloud Consultancy Services provide?",
     a: "We provide custom web development, bespoke software and SaaS engineering, mobile application development, AI and workflow automation, e-commerce development, UI/UX design, cloud and DevOps infrastructure, digital marketing, technical SEO, and ongoing website maintenance."
   },
   {

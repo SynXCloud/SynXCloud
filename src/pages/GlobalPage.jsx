@@ -20,7 +20,7 @@ export default function GlobalPage() {
       { name: 'Global Delivery Model', path: '/global' }
     ]),
     buildItemListSchema(
-      'Global Markets Served Remotely by SynXCloud',
+      'Global Markets Served Remotely by SynXcloud Consultancy Services',
       locationsData.map((loc) => ({ name: loc.country, path: `/locations/${loc.slug}` }))
     ),
     buildFaqSchema(globalDeliveryFaqs)
@@ -215,7 +215,7 @@ export default function GlobalPage() {
                 Regional guides &amp; time-zone alignment
               </h2>
               <p className="text-sm sm:text-base text-[#64748B] mt-2">
-                SynXCloud operates from West Bengal, India and partners remotely with clients across these markets—with no local physical branch claims.
+                SynXcloud Consultancy Services operates from West Bengal, India and partners remotely with clients across these markets—with no local physical branch claims.
               </p>
             </div>
           </Reveal>

@@ -23,8 +23,8 @@ export default function SEO({
 }) {
   useEffect(() => {
     const fullTitle = title
-      ? `${title} | SynXCloud Consultancy Services`
-      : 'SynXCloud Consultancy Services | Global Software Development & Digital Solutions';
+      ? `${title} | SynXcloud Consultancy Services`
+      : 'SynXcloud Consultancy Services | Global Software Development & Digital Solutions';
     document.title = fullTitle;
 
     if (description) {

@@ -38,7 +38,7 @@ export default function InsightDetailPage() {
       },
       publisher: {
         '@type': 'Organization',
-        name: 'SynXCloud Consultancy Services',
+        name: 'SynXcloud Consultancy Services',
         logo: {
           '@type': 'ImageObject',
           url: 'https://synxcloud.in/synxcloud-logo-og.png'
@@ -70,7 +70,7 @@ export default function InsightDetailPage() {
         canonicalPath={`/insights/${article.slug}`}
         ogType="article"
         ogImage={article.image}
-        keywords={`${article.category}, ${article.title}, SynXCloud Insights`}
+        keywords={`${article.category}, ${article.title}, SynXcloud Consultancy Services Insights`}
         schema={articleSchema}
       />
 

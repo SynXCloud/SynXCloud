@@ -7,7 +7,7 @@ export default function NotFoundPage() {
     <div className="bg-white text-[#182438] py-24 sm:py-32 px-4">
       <SEO
         title="Page Not Found"
-        description="The requested page could not be found on SynXCloud Consultancy Services."
+        description="The requested page could not be found on SynXcloud Consultancy Services."
         canonicalPath="/404"
         noindex={true}
       />

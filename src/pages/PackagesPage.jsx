@@ -116,7 +116,7 @@ export default function PackagesPage() {
     <div className="bg-white text-[#182438]">
       <SEO
         title="Project Packages & Website Maintenance Plans"
-        description="Explore SynXCloud Consultancy Services' build packages for websites, e-commerce, and custom software alongside monthly website maintenance and cloud support plans."
+        description="Explore SynXcloud Consultancy Services' build packages for websites, e-commerce, and custom software alongside monthly website maintenance and cloud support plans."
         canonicalPath="/packages"
         keywords="web development packages, custom software pricing, website maintenance plans, cloud support retainers"
         schema={schema}

@@ -138,7 +138,7 @@ export default function ServicesHubPage() {
       { name: 'Services', path: '/services' }
     ]),
     buildItemListSchema(
-      'SynXCloud Consultancy Services Portfolio',
+      'SynXcloud Consultancy Services Portfolio',
       servicesData.map((s) => ({ name: s.title, path: `/services/${s.slug}` }))
     ),
     buildFaqSchema(servicesHubFaqs)
@@ -148,7 +148,7 @@ export default function ServicesHubPage() {
     <div className="bg-white text-[#182438]">
       <SEO
         title="Software, Web, Mobile, AI & Cloud Consultancy Services"
-        description="Explore SynXCloud Consultancy Services' 10 core practices: web development, custom software, mobile apps, AI automation, e-commerce, UI/UX design, cloud & DevOps, digital marketing, SEO, and website maintenance."
+        description="Explore SynXcloud Consultancy Services' 10 core practices: web development, custom software, mobile apps, AI automation, e-commerce, UI/UX design, cloud & DevOps, digital marketing, SEO, and website maintenance."
         canonicalPath="/services"
         keywords="web development services, custom software engineering, mobile app development, AI workflow automation, e-commerce development, UI/UX design, cloud DevOps, SEO services"
         schema={servicesSchema}
@@ -166,7 +166,7 @@ export default function ServicesHubPage() {
                 Technology services built for business reliability and growth
               </h1>
               <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl">
-                From bespoke websites and SaaS platforms to practical AI automation, UI/UX design, SEO, and cloud DevOps, SynXCloud Consultancy Services supports every stage of your digital roadmap.
+                From bespoke websites and SaaS platforms to practical AI automation, UI/UX design, SEO, and cloud DevOps, SynXcloud Consultancy Services supports every stage of your digital roadmap.
               </p>
               <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <Link to="/contact" className="btn-primary w-full sm:w-auto justify-center">
