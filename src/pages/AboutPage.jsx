@@ -1,397 +1,421 @@
-// src/pages/AboutPage.jsx
-import React, { useState } from 'react';
-import { brandConfig, metricsData } from '../data/siteContent';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Award, Users, Terminal, CheckCircle2, ArrowRight, Zap, Target, Lock, Layers, Cpu, GitBranch, Calendar, Clock, Globe2 } from 'lucide-react';
-import { WhatsAppIcon } from '../components/common/SocialIcons';
-import BookConsultationModal from '../components/common/BookConsultationModal';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Globe2,
+  Eye,
+  Cpu,
+  Layers,
+  ShieldCheck,
+  Target,
+  Compass
+} from 'lucide-react';
+import SEO from '../components/common/SEO';
+import { SITE_URL, buildBreadcrumbSchema } from '../utils/seoSchemas';
+import Reveal from '../components/common/Reveal';
+import MobileAutoCarousel from '../components/common/MobileAutoCarousel';
+import {
+  AboutHeroBlueprint,
+  DeliveryMethodologyExplorer
+} from '../components/about/AboutInteractivePanels';
+import { brandConfig } from '../data/siteContent';
+import { LinkedinIcon } from '../components/common/SocialIcons';
+
+const CORE_VALUES = [
+  {
+    step: '01',
+    icon: Eye,
+    title: 'Clarity & Transparency',
+    desc: 'Honest timelines, realistic scope estimates, and clear communication at every milestone.'
+  },
+  {
+    step: '02',
+    icon: Cpu,
+    title: 'Engineering Craft',
+    desc: 'Clean, modular codebases and structured APIs built for everyday maintainability.'
+  },
+  {
+    step: '03',
+    icon: Layers,
+    title: 'Human-Centered Design',
+    desc: 'Interfaces focused on legibility, responsive accessibility, and frictionless user journeys.'
+  },
+  {
+    step: '04',
+    icon: ShieldCheck,
+    title: 'Long-Term Partnership',
+    desc: 'Accountability that continues after launch through reliable support and iterative care.'
+  }
+];
+
+const WHY_WORK_WITH_US = [
+  'Direct collaboration with the founders and engineers building your product',
+  'Practical technology choices suited to your stage, team, and budget',
+  'Structured milestone demos and shared repository visibility',
+  'Full ownership of source code, domains, and cloud infrastructure transferred to you'
+];
+
+function CoreValueCard({ val }) {
+  const Icon = val.icon;
+  return (
+    <div className="group h-full bg-[#F6F8FB] border border-slate-200/90 rounded-2xl p-6 hover:border-[#2563EB] hover:bg-white hover:shadow-md hover:-translate-y-1 transition-all duration-200">
+      <div className="flex items-center justify-between gap-2 mb-5">
+        <span className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white flex items-center justify-center transition-colors">
+          <Icon className="w-5 h-5" />
+        </span>
+        <span className="text-xs font-bold text-[#2563EB]">{val.step}</span>
+      </div>
+      <h3 className="font-display text-lg font-bold text-[#142B4A] group-hover:text-[#2563EB] mb-2 transition-colors">
+        {val.title}
+      </h3>
+      <p className="text-sm text-[#64748B] leading-relaxed">{val.desc}</p>
+    </div>
+  );
+}
+
+function TeamMemberCard({ member, isDuplicate = false, isMobileSlide = false }) {
+  const imageBlock = (
+    <div className="aspect-[4/5] bg-[#525c69] overflow-hidden border-b border-slate-200">
+      <img
+        src={member.image}
+        alt={`${member.name} — ${member.role}`}
+        loading={isMobileSlide ? 'eager' : 'lazy'}
+        className={`w-full h-full object-cover ${member.imagePosition || 'object-center'} transition-transform duration-500 group-hover:scale-[1.03]`}
+      />
+    </div>
+  );
+
+  return (
+    <div className="group h-full bg-white border border-slate-200/90 hover:border-[#2563EB] rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all duration-200">
+      <div>
+        {isMobileSlide ? imageBlock : <Reveal variant="clip">{imageBlock}</Reveal>}
+        <div className="p-5 sm:p-6">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-[#142B4A]">{member.name}</h3>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mt-1 mb-2.5">
+            {member.role}
+          </p>
+          <p className={`text-sm text-[#64748B] leading-relaxed ${isMobileSlide ? 'line-clamp-3' : ''}`}>
+            {member.bio}
+          </p>
+        </div>
+      </div>
+
+      <div className="px-5 sm:px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+        <a
+          href={member.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={isDuplicate ? -1 : undefined}
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#142B4A] hover:text-[#2563EB] transition-colors"
+        >
+          <LinkedinIcon size={15} />
+          <span>LinkedIn Profile</span>
+        </a>
+        <span className="text-[11px] font-medium text-[#64748B]">West Bengal, IN</span>
+      </div>
+    </div>
+  );
+}
 
 export default function AboutPage() {
-  const [consultationOpen, setConsultationOpen] = useState(false);
-  const values = [
+  const aboutSchema = [
     {
-      icon: Terminal,
-      title: "Senior Engineering Agency",
-      desc: "We do not assign junior trainees to enterprise codebases. Every engineer in our pods has shipped production software at scale."
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'About SynXCloud Consultancy Services',
+      url: `${SITE_URL}/about`,
+      mainEntity: {
+        '@type': 'Organization',
+        name: brandConfig.companyName,
+        url: SITE_URL,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Kolkata',
+          addressRegion: 'West Bengal',
+          addressCountry: 'IN'
+        },
+        founder: brandConfig.team.map((m) => ({
+          '@type': 'Person',
+          name: m.name,
+          jobTitle: m.role,
+          sameAs: m.linkedin
+        }))
+      }
     },
-    {
-      icon: Zap,
-      title: "Zero Compounding Technical Debt",
-      desc: "Speed without architecture creates friction. We build with modular design tokens, automated CI/CD pipelines, and type-safe systems."
-    },
-    {
-      icon: Lock,
-      title: "Ironclad Security & Mutual NDA",
-      desc: "Enterprise data privacy and IP protection are non-negotiable. Full IP ownership is transferred upon milestone completion."
-    },
-    {
-      icon: Target,
-      title: "Quantifiable Business ROI",
-      desc: "We measure success in reduced cloud bills, sub-second latency, higher checkout conversions, and 99.99% uptime guarantees."
-    }
+    buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'About Us', path: '/about' }
+    ])
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen">
-      
-      {/* 1. Hero Banner */}
-      <section className="pt-36 pb-20 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white text-center relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-indigo-400 bg-white/5 border border-white/10 mb-4">
-            <Award className="w-3.5 h-3.5" />
-            <span>Our Origin & Engineering Mission</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
-            Building High-Concurrence Cloud Systems & Autonomous Software
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {brandConfig.companyName} was founded with a singular purpose: to replace slow, bureaucratic legacy consulting with agile, senior-only engineering squads.
-          </p>
-        </div>
-      </section>
-
-      {/* 2. Story Narrative */}
-      <section className="py-20 max-w-6xl mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2 block">
-              Our Journey
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mb-4 leading-tight">
-              From Infrastructure Optimization to Global Cloud & AI Pods
-            </h2>
-            <div className="w-16 h-1 bg-indigo-600 rounded-full mb-6" />
-
-            <p className="text-sm text-slate-600 leading-relaxed mb-4">
-              Modern enterprises face a relentless challenge: their existing systems are too slow and expensive to maintain, yet migrating to modern cloud architectures carries immense operational risk.
-            </p>
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              At <strong>{brandConfig.companyName}</strong>, we eliminated this risk through automated migration blueprints, continuous synchronization pipelines, and senior-led pod delivery. Today, we partner with clients across North America, Europe, and Asia-Pacific to power high-frequency transactional backends and autonomous AI workflows.
-            </p>
-
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-200">
-              <div>
-                <div className="text-3xl font-black text-indigo-600">300+</div>
-                <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider mt-1">
-                  Cloud Deployments
-                </div>
-              </div>
-              <div>
-                <div className="text-3xl font-black text-indigo-600">99.99%</div>
-                <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider mt-1">
-                  Uptime Delivered
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xl">
-            <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-indigo-600" />
-              Our Core Commitments
-            </h3>
-            <ul className="space-y-4">
-              {[
-                "Zero offshore subcontracting — all work done by certified core staff.",
-                "Real-time transparent code repository access from day one.",
-                "Guaranteed senior developer overlap for all US and European timezones.",
-                "Enterprise SOC2 & ISO 27001 development compliance standards.",
-                "Mutual Non-Disclosure Agreement signed before project discovery."
-              ].map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-xs text-slate-700 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Leadership Team - Commented out as requested */}
-      {/*
-      <section className="py-20 bg-white border-y border-slate-200">
-        <div className="max-w-6xl mx-auto px-4">
-          
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2 block">
-              Leadership Team
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 mb-3">
-              Founded & Driven By Engineers
-            </h2>
-            <div className="w-16 h-1 bg-indigo-600 mx-auto rounded-full" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {brandConfig.team.map((member, idx) => (
-              <div 
-                key={idx}
-                className="bg-slate-50 rounded-2xl p-8 border border-slate-200 text-center hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col items-center"
-              >
-                <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-indigo-100 mb-5 shadow-md bg-white">
-                  <img 
-                    src={member.image} 
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=5c5de8&color=fff`;
-                    }}
-                  />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-1">{member.name}</h3>
-                <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-4">
-                  {member.role}
-                </span>
-                <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                  {member.bio}
-                </p>
-                <a 
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-auto px-5 py-2 rounded-full text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-600 hover:text-white transition-colors"
-                >
-                  View LinkedIn Profile &rarr;
-                </a>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-      */}
-
-      {/* 3. Global Engineering Delivery Framework */}
-      <section className="py-24 bg-white border-y border-slate-200">
-        <div className="max-w-6xl mx-auto px-4">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2 block">
-              Global Delivery Architecture
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
-              Dedicated Senior Engineering Pods
-            </h2>
-            <div className="w-16 h-1 bg-indigo-600 mx-auto rounded-full mb-4" />
-            <p className="text-slate-600 text-sm max-w-2xl mx-auto leading-relaxed">
-              We do not bill for bloated management layers. Your organization pairs directly with a self-sufficient, multidisciplinary engineering squad engineered to deliver production-grade software.
-            </p>
-          </div>
-
-          {/* 3-Column Pod Capability Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col">
-              <div className="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 shadow-sm">
-                <Layers className="w-6 h-6" />
-              </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-2">Practice Pod 01</span>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Multi-Cloud & DevOps Squad</h3>
-              <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                Certified AWS, Azure, and GCP architects specializing in Terraform IaC, zero-downtime Kubernetes clusters, and automated blue-green CI/CD deployment pipelines.
-              </p>
-              <ul className="space-y-2 mt-auto text-xs text-slate-700 pt-4 border-t border-slate-200">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Kubernetes & Istio Mesh</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>FinOps 35%+ Cost Reduction</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>24/7 SRE Uptime Watch</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col">
-              <div className="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 shadow-sm">
-                <Cpu className="w-6 h-6" />
-              </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-2">Practice Pod 02</span>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Autonomous AI & Systems Squad</h3>
-              <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                Specialized machine learning and agentic systems engineers building multi-agent autonomous orchestrations, enterprise RAG pipelines, and deterministic guardrails.
-              </p>
-              <ul className="space-y-2 mt-auto text-xs text-slate-700 pt-4 border-t border-slate-200">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Agentic Tool Calling Workflows</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Strict PII & Privacy Guardrails</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>High-Throughput Vector DBs</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col">
-              <div className="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 shadow-sm">
-                <GitBranch className="w-6 h-6" />
-              </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-2">Practice Pod 03</span>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">Enterprise Full-Stack Squad</h3>
-              <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                High-throughput React 19, Next.js, Go, Node.js, and Python backend engineers creating microservices, event-driven architectures, and frictionless digital products.
-              </p>
-              <ul className="space-y-2 mt-auto text-xs text-slate-700 pt-4 border-t border-slate-200">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Sub-200ms API Latency SLAs</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Atomic Design Tokens & Microfrontends</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Complete IP & Code Transfer</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* 4-Step Agile Delivery Workflow */}
-          <div className="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-3xl p-8 sm:p-12 text-white border border-white/10 shadow-xl">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-2 block">
-                Execution Blueprint
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                How We Deliver: From Discovery to Scale
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                { step: "01", title: "Architectural Audit", desc: "Comprehensive technical review of your existing infrastructure, bottlenecks, and security posture." },
-                { step: "02", title: "Canary Blueprint", desc: "Prototyping isolated testbeds, defining SLA metrics, and validating migration pipelines." },
-                { step: "03", title: "Production Cutover", desc: "Executing automated zero-downtime cutover with automated rollback safety triggers." },
-                { step: "04", title: "Continuous SRE", desc: "Ongoing 24/7 telemetry monitoring, security auditing, and FinOps cloud spend optimization." }
-              ].map((s, idx) => (
-                <div key={idx} className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-indigo-400/50 transition-colors">
-                  <div className="text-2xl font-black text-indigo-400 mb-2">{s.step}</div>
-                  <h4 className="text-sm font-bold text-white mb-1.5">{s.title}</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">{s.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 4. Engineering Principles Grid */}
-      <section className="py-20 max-w-6xl mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2 block">
-            Guiding Values
-          </span>
-          <h2 className="text-3xl font-extrabold text-slate-900 mb-3">
-            Our Engineering Principles
-          </h2>
-          <div className="w-16 h-1 bg-indigo-600 mx-auto rounded-full" />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {values.map((v, idx) => {
-            const Icon = v.icon;
-            return (
-              <div 
-                key={idx}
-                className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-5 hover:shadow-lg transition-all"
-              >
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2">{v.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{v.desc}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 5. Bottom CTA */}
-      <section className="py-20 bg-slate-900 text-white text-center">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-indigo-400 bg-white/5 border border-white/10 mb-4">
-            <Zap className="w-3.5 h-3.5" />
-            <span>Direct Technical Partnership</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
-            Ready to Accelerate Your Engineering Roadmap?
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto">
-            Reach out today to discuss your architecture roadmap or explore a dedicated engineering pod partnership. Guaranteed response within 4 hours.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3.5 mb-6">
-            <button
-              type="button"
-              onClick={() => setConsultationOpen(true)}
-              className="px-8 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-white text-slate-900 hover:bg-slate-100 shadow-xl transition-all flex items-center gap-2 cursor-pointer"
-            >
-              <Calendar className="w-4 h-4 text-indigo-600" />
-              <span>Book a Free Consultation</span>
-            </button>
-
-            <a
-              href={brandConfig.contact.whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl transition-all flex items-center gap-2"
-            >
-              <WhatsAppIcon size={16} />
-              <span>WhatsApp Quick Chat (&lt; 15m)</span>
-            </a>
-
-            <Link
-              to="/international-clients"
-              className="px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm text-slate-300 border border-white/20 hover:bg-white/10 transition-colors flex items-center gap-1.5"
-            >
-              <Globe2 className="w-3.5 h-3.5 text-indigo-400" />
-              <span>International Clients</span>
-            </Link>
-          </div>
-
-          {/* Response Commitment Microcopy */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-3 border-t border-white/10 max-w-xl mx-auto">
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-amber-400" />
-              <span>4-Hour SLA Commitment</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Mutual NDA Guaranteed</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" />
-              <span>100% IP Ownership</span>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Free Consultation Booking Modal */}
-      <BookConsultationModal
-        isOpen={consultationOpen}
-        onClose={() => setConsultationOpen(false)}
-        defaultTopic="Engineering Roadmap & Systems Architecture"
+    <div className="bg-white text-[#182438]">
+      <SEO
+        title="About SynXCloud Consultancy Services"
+        description="Learn about SynXCloud Consultancy Services—operating from Kolkata, West Bengal, India to deliver custom software, web development, AI automation, and cloud solutions worldwide."
+        canonicalPath="/about"
+        keywords="About SynXCloud, Karan Purkait, Shuvadeep Mondal, Puskar Roy, Kolkata software consultancy, West Bengal software development"
+        schema={aboutSchema}
       />
 
+      {/* Two-Column Company Hero + Live Snapshot */}
+      <section className="bg-[#F6F8FB] border-b border-slate-200/80 py-12 sm:py-18">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <Reveal className="lg:col-span-7 space-y-5">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
+                About SynXCloud Consultancy Services
+              </p>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#142B4A] tracking-tight leading-[1.13]">
+                Your technology partner for digital transformation and business growth
+              </h1>
+              <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl">
+                Operating from West Bengal, India, SynXCloud Consultancy Services partners with startups, SMEs, and established organizations worldwide to design and engineer dependable websites, custom software, mobile applications, AI workflows, and cloud systems.
+              </p>
+
+              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                <Link to="/contact" className="btn-primary w-full sm:w-auto justify-center">
+                  <span>Start a Project</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a href="#leadership" className="btn-secondary w-full sm:w-auto justify-center">
+                  <span>Meet Founding Team</span>
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08} className="lg:col-span-5">
+              <AboutHeroBlueprint />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission & Vision with Editorial Visuals */}
+      <section className="py-12 sm:py-16 border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <Reveal>
+            <div className="h-full p-7 sm:p-8 rounded-2xl border border-slate-200/90 hover:border-[#2563EB] bg-white shadow-xs hover:shadow-md transition-all">
+              <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center mb-5">
+                <Target className="w-5 h-5" />
+              </div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB] mb-2">
+                Our Mission
+              </p>
+              <h2 className="font-display text-2xl font-bold text-[#142B4A] mb-3">
+                Deliver practical, well-engineered digital systems
+              </h2>
+              <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+                Our mission is to help businesses modernize operations, serve customers more effectively, and ship reliable software without bloated consulting overhead or unnecessary technical complexity.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.06}>
+            <div className="h-full p-7 sm:p-8 rounded-2xl border border-slate-200/90 hover:border-[#2563EB] bg-[#F6F8FB] hover:bg-white hover:shadow-md transition-all">
+              <div className="w-11 h-11 rounded-xl bg-[#142B4A] text-white flex items-center justify-center mb-5">
+                <Compass className="w-5 h-5" />
+              </div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB] mb-2">
+                Our Vision
+              </p>
+              <h2 className="font-display text-2xl font-bold text-[#142B4A] mb-3">
+                Enduring remote partnerships across global markets
+              </h2>
+              <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+                We aim to be the long-term engineering consultancy businesses rely on from initial website or MVP launch through multi-year product growth and cloud reliability.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Interactive Delivery Blueprint */}
+      <section className="py-12 sm:py-18 bg-[#F6F8FB] border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="max-w-2xl mb-8 sm:mb-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB] mb-2">
+                How We Deliver
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#142B4A]">
+                Explore our end-to-end engineering methodology
+              </h2>
+              <p className="text-sm sm:text-base text-[#64748B] mt-2">
+                Select any stage below to see how we take projects from initial discovery to full client code handover.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.05}>
+            <DeliveryMethodologyExplorer />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Core Values */}
+      <section className="py-12 sm:py-16 border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="max-w-2xl mb-8 sm:mb-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB] mb-2">
+                Core Values
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#142B4A]">
+                Principles guiding every engagement
+              </h2>
+            </div>
+          </Reveal>
+
+          <MobileAutoCarousel
+            items={CORE_VALUES}
+            keyExtractor={(v) => v.title}
+            itemWidthClass="w-[265px]"
+            ariaLabel="Core values carousel"
+            speed={46}
+            renderItem={(val) => <CoreValueCard val={val} />}
+          />
+
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {CORE_VALUES.map((val, idx) => (
+              <Reveal key={val.title} delay={idx * 0.05}>
+                <CoreValueCard val={val} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Development Philosophy & Editorial Collaboration Card */}
+      <section className="py-12 sm:py-16 bg-[#F6F8FB] border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <Reveal className="lg:col-span-6 space-y-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
+              Development Philosophy
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#142B4A] leading-snug">
+              Maintainability, performance, and clarity from day one
+            </h2>
+            <p className="text-base text-[#64748B] leading-relaxed">
+              We avoid unnecessary complexity and short-lived trends. Instead, we focus on semantic architecture, clean relational data models, responsive mobile-first design, and automated build verification so your software stays dependable years after launch.
+            </p>
+
+            <div className="p-5 rounded-xl bg-white border border-slate-200 hover:border-[#2563EB]/50 transition-colors flex items-start gap-3">
+              <Globe2 className="w-5 h-5 text-[#2563EB] flex-shrink-0 mt-0.5" />
+              <div className="text-sm text-[#64748B]">
+                <strong className="text-[#142B4A] block mb-1">Global Business Approach</strong>
+                Based in West Bengal, India, we serve businesses worldwide across North America, Europe, the Middle East, and Asia-Pacific through structured remote development partnerships.{' '}
+                <Link to="/global" className="text-[#2563EB] font-semibold hover:underline">
+                  Learn how our global delivery works &rarr;
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="lg:col-span-6">
+            <div className="bg-white border border-slate-200/90 hover:border-[#2563EB]/40 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all">
+              <Reveal variant="clip">
+                <div className="aspect-[16/9] bg-slate-100 overflow-hidden border-b border-slate-100">
+                  <img
+                    src="/insights/custom-software-vs-saas.jpg"
+                    alt="Engineers collaborating over software system architecture diagrams"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </Reveal>
+              <div className="p-6 sm:p-7">
+                <h3 className="font-display text-xl font-bold text-[#142B4A] mb-4">
+                  Why businesses partner with SynXCloud
+                </h3>
+                <ul className="space-y-3.5">
+                  {WHY_WORK_WITH_US.map((point) => (
+                    <li key={point} className="flex items-start gap-3 text-sm text-[#182438]">
+                      <CheckCircle2 className="w-4 h-4 text-[#2563EB] flex-shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Verified Founding Team */}
+      <section id="leadership" className="py-12 sm:py-18 border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB] mb-2">
+                  Leadership
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#142B4A]">
+                  Founding Team
+                </h2>
+                <p className="text-sm sm:text-base text-[#64748B] mt-2">
+                  SynXCloud Consultancy Services is led directly by its founders across engineering, systems architecture, and delivery operations.
+                </p>
+              </div>
+              <Link
+                to="/packages"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline flex-shrink-0"
+              >
+                <span>View Engagement Packages</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <MobileAutoCarousel
+            items={brandConfig.team}
+            keyExtractor={(m) => m.name}
+            itemWidthClass="w-[270px]"
+            ariaLabel="Founding team carousel"
+            speed={46}
+            showControls
+            hintText="Swipe or tap to view leadership"
+            renderItem={(member, _idx, isDup) => (
+              <TeamMemberCard member={member} isDuplicate={isDup} isMobileSlide />
+            )}
+          />
+
+          <div className="hidden md:grid md:grid-cols-3 gap-7">
+            {brandConfig.team.map((member, idx) => (
+              <Reveal key={member.name} delay={idx * 0.05}>
+                <TeamMemberCard member={member} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-[#142B4A] text-white py-14 sm:py-16">
+        <Reveal>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold mb-3">
+              Ready to discuss your upcoming project?
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300 mb-7 max-w-xl mx-auto">
+              Reach out to our team in West Bengal, India to schedule a discovery conversation or request a tailored proposal.
+            </p>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3.5">
+              <Link to="/contact" className="btn-accent w-full sm:w-auto justify-center px-7 py-3.5">
+                <span>Contact SynXCloud</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/careers"
+                className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3.5 rounded-lg border border-white/25 text-white hover:bg-white/10 font-semibold text-sm transition-colors"
+              >
+                <span>Explore Careers</span>
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
     </div>
   );
 }

@@ -1,5 +1,4 @@
-// src/components/common/SocialIcons.jsx
-import React from 'react';
+// Social SVG icon components
 
 export function LinkedinIcon({ size = 18, className = '' }) {
   return (

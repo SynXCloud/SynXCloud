@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /404
+
 Sitemap: https://synxcloud.in/sitemap.xml
-Host: synxcloud.in

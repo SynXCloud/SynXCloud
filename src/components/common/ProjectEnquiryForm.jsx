@@ -1,389 +1,435 @@
-// src/components/common/ProjectEnquiryForm.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
+import emailjs from '@emailjs/browser';
+import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
 import { brandConfig } from '../../data/siteContent';
-import { 
-  Cloud, Code, Cpu, ShieldCheck, Clock, Send, 
-  CheckCircle, Smartphone, Users, Zap, Layers, DollarSign, Calendar
-} from 'lucide-react';
-import { WhatsAppIcon } from './SocialIcons';
+import { servicesData } from '../../data/servicesData';
 
-const resolveInitialProjectType = (val) => {
-  if (!val) return 'Full-Stack Software Engineering';
-  const lower = val.toLowerCase();
-  if (lower.includes('software') || lower.includes('web') || lower.includes('saas') || lower.includes('api') || lower.includes('mobile')) {
-    return 'Full-Stack Software Engineering';
-  }
-  if (lower.includes('ai') || lower.includes('agent') || lower.includes('auto') || lower.includes('llm') || lower.includes('rag')) {
-    return 'Autonomous AI & Workflow Automation';
-  }
-  if (lower.includes('cloud') || lower.includes('devops') || lower.includes('infra') || lower.includes('sre') || lower.includes('k8s')) {
-    return 'Cloud & DevOps';
-  }
-  if (lower.includes('market') || lower.includes('seo') || lower.includes('growth') || lower.includes('acquisition')) {
-    return 'Digital Marketing & Growth Engineering';
-  }
-  if (lower.includes('staff') || lower.includes('pod') || lower.includes('hire') || lower.includes('talent')) {
-    return 'Tech Staffing & Dedicated Pods';
-  }
-  if (lower.includes('audit') || lower.includes('sec')) {
-    return 'Architecture & Security Audit';
-  }
-  return val;
-};
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_REGEX = /^[+\d\s().-]{7,20}$/;
 
-export default function ProjectEnquiryForm({ initialProjectType = '', initialBudget = '', onSuccess }) {
-  const [projectType, setProjectType] = useState(() => resolveInitialProjectType(initialProjectType));
-  const [budget, setBudget] = useState(initialBudget || '$10,000 – $25,000');
-  const [timeline, setTimeline] = useState('Within 1 Month');
-  const [requireNda, setRequireNda] = useState(true);
-  
+const BUDGET_OPTIONS = [
+  'Not decided yet',
+  'Under $1,500 / ₹1,00,000',
+  '$1,500 – $5,000 / ₹1L – ₹4L',
+  '$5,000 – $15,000 / ₹4L – ₹12L',
+  '$15,000+ / ₹12L+'
+];
+
+const COUNTRY_OPTIONS = [
+  'United States',
+  'United Kingdom',
+  'Canada',
+  'Australia',
+  'United Arab Emirates',
+  'India',
+  'Singapore',
+  'Germany',
+  'Other Country'
+];
+
+const COMMUNICATION_METHODS = ['Email', 'WhatsApp', 'Phone / Video Call'];
+
+function resolveInitialService(param) {
+  if (!param) return servicesData[0].title;
+  const matched = servicesData.find(
+    (s) => s.slug === param || s.title.toLowerCase() === param.toLowerCase()
+  );
+  return matched ? matched.title : servicesData[0].title;
+}
+
+export default function ProjectEnquiryForm({ initialService = '', initialPackage = '' }) {
+  const [formLoadedAt] = useState(() => Date.now());
   const [formData, setFormData] = useState({
-    name: '',
+    fullName: '',
     email: '',
     phone: '',
+    country: 'United States',
     company: '',
-    brief: ''
+    service: resolveInitialService(initialService),
+    budget: BUDGET_OPTIONS[0],
+    preferredMethod: COMMUNICATION_METHODS[0],
+    description: initialPackage ? `Interested in package: ${initialPackage}\n\n` : '',
+    honeypot: ''
   });
 
-  const [status, setStatus] = useState('idle'); // idle | submitting | success
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [serverError, setServerError] = useState('');
 
-  const projectTypes = [
-    { id: 'software', name: 'Full-Stack Software Engineering', icon: Code, desc: 'React, Next.js, Node, Go, Microservices & SaaS' },
-    { id: 'ai', name: 'Autonomous AI & Workflow Automation', icon: Cpu, desc: 'LLMs, RAG, Multi-Agent Automation & Workflows' },
-    { id: 'cloud', name: 'Cloud & DevOps', icon: Cloud, desc: 'Deployment pipelines, cloud infrastructure & 24/7 maintenance' },
-    { id: 'marketing', name: 'Digital Marketing & Growth Engineering', icon: Zap, desc: 'Technical SEO, Paid Acquisition & Funnel CRO' },
-    { id: 'staffing', name: 'Tech Staffing & Dedicated Pods', icon: Users, desc: 'Senior Vetted Engineers & Turnkey Pods' },
-    { id: 'audit', name: 'Architecture & Security Audit', icon: ShieldCheck, desc: 'Zero-trust security, performance & reliability audit' }
-  ];
+  const validate = (data) => {
+    const nextErrors = {};
+    if (!data.fullName.trim() || data.fullName.trim().length < 2) {
+      nextErrors.fullName = 'Please enter your full name (at least 2 characters).';
+    }
+    if (!data.email.trim() || !EMAIL_REGEX.test(data.email.trim())) {
+      nextErrors.email = 'Please enter a valid business email address.';
+    }
+    if (data.phone.trim() && !PHONE_REGEX.test(data.phone.trim())) {
+      nextErrors.phone = 'Please enter a valid phone number or leave this field blank.';
+    }
+    if (!data.country.trim()) {
+      nextErrors.country = 'Please select your country.';
+    }
+    if (!data.service) {
+      nextErrors.service = 'Please select the service required.';
+    }
+    if (!data.description.trim() || data.description.trim().length < 20) {
+      nextErrors.description =
+        'Please share at least a brief overview of your project (minimum 20 characters).';
+    }
+    return nextErrors;
+  };
 
-  const budgetTiers = [
-    { label: '< $10,000', sub: 'Discovery / Prototype' },
-    { label: '$10,000 – $25,000', sub: 'Sprint Kickoff / MVP' },
-    { label: '$25,000 – $50,000', sub: 'Production Build' },
-    { label: '$50,000 – $100,000', sub: 'Enterprise Architecture' },
-    { label: '$100,000+', sub: 'Multi-Quarter Retainer' }
-  ];
-
-  const timelineOptions = [
-    'Immediate (< 2 Weeks)',
-    'Within 1 Month',
-    '1 – 3 Months',
-    'Exploratory / Flexible'
-  ];
+  const handleChange = (field) => (e) => {
+    const value = e.target.value;
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const updated = { ...prev };
+        delete updated[field];
+        return updated;
+      });
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setServerError('');
+
+    // Spam protection: honeypot + rapid bot submission check
+    if (formData.honeypot || Date.now() - formLoadedAt < 1200) {
+      return;
+    }
+
+    const validationErrors = validate(formData);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus('error');
+      setServerError(
+        `Our enquiry email service is currently unavailable. Please email us directly at ${brandConfig.contact.email}.`
+      );
+      return;
+    }
+
     setStatus('submitting');
-    
-    const payload = {
-      ...formData,
-      projectType,
-      budget,
-      timeline,
-      requireNda
+
+    const templateParams = {
+      user_name: formData.fullName.trim(),
+      user_email: formData.email.trim(),
+      phone: formData.phone.trim() || 'Not provided',
+      subject: `SynXCloud Enquiry (${formData.country}) — ${formData.service}`,
+      message: [
+        `Full Name: ${formData.fullName.trim()}`,
+        `Business Email: ${formData.email.trim()}`,
+        `Phone Number: ${formData.phone.trim() || 'Not provided'}`,
+        `Country: ${formData.country}`,
+        `Company Name: ${formData.company.trim() || 'Not provided'}`,
+        `Service Required: ${formData.service}`,
+        `Estimated Project Budget: ${formData.budget}`,
+        `Preferred Communication Method: ${formData.preferredMethod}`,
+        '',
+        'Project Details:',
+        formData.description.trim()
+      ].join('\n')
     };
 
-    console.log('Project Enquiry Submitted:', payload);
-    await new Promise(resolve => setTimeout(resolve, 800));
-    setStatus('success');
-    if (onSuccess) onSuccess(payload);
-  };
+    try {
+      const response = await emailjs.send(serviceId, templateId, templateParams, {
+        publicKey
+      });
 
-  const handleWhatsAppInstant = () => {
-    const text = `Hi SynXCloud! I'd like to enquire about a project.\n\n*Project Type:* ${projectType}\n*Budget:* ${budget}\n*Timeline:* ${timeline}\n*Client:* ${formData.name || 'Not provided'} (${formData.company || 'Company'})\n*Email:* ${formData.email || 'Via WhatsApp'}\n*Brief:* ${formData.brief || 'Looking to discuss specifications.'}`;
-    const url = `https://wa.me/${brandConfig.contact.whatsappClean}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+      if (response && response.status >= 200 && response.status < 300) {
+        setStatus('success');
+      } else {
+        throw new Error('Unexpected response from email delivery service.');
+      }
+    } catch (err) {
+      console.error('Enquiry submission failed:', err);
+      setStatus('error');
+      setServerError(
+        `We could not deliver your enquiry right now due to a network or server error. Please try again or email us directly at ${brandConfig.contact.email}.`
+      );
+    }
   };
 
   if (status === 'success') {
     return (
-      <div className="bg-emerald-50/70 border border-emerald-200 rounded-3xl p-8 sm:p-12 text-center animate-fadeIn">
-        <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-5 shadow-sm">
-          <CheckCircle className="w-9 h-9" />
+      <div
+        role="status"
+        aria-live="polite"
+        className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-8 text-center"
+      >
+        <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+          <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h3 className="text-2xl font-black text-slate-900 mb-2">
-          Project Specifications Received!
+        <h3 className="font-display text-2xl font-bold text-[#142B4A] mb-2">
+          Thank you for your enquiry
         </h3>
-        <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed mb-6">
-          Thank you, <strong>{formData.name}</strong>. Our Practice Leads have received your <strong>{projectType}</strong> project requirements ({budget}).
+        <p className="text-sm sm:text-base text-[#182438] max-w-md mx-auto mb-6 leading-relaxed">
+          We have received your brief for <strong>{formData.service}</strong> and will reply to{' '}
+          <strong>{formData.email}</strong> via <strong>{formData.preferredMethod}</strong>.{' '}
+          {brandConfig.contact.responseExpectation}
         </p>
-
-        {/* Response SLA reminder */}
-        <div className="p-4 rounded-2xl bg-white border border-emerald-200/80 max-w-md mx-auto mb-8 text-left space-y-2 text-xs">
-          <div className="flex items-center gap-2 font-bold text-emerald-800">
-            <Clock className="w-4 h-4 text-emerald-600" />
-            <span>Guaranteed Next Steps Timeline:</span>
-          </div>
-          <div className="text-slate-600 pl-6 space-y-1">
-            <p>&bull; <strong>Within 4 Hours:</strong> NDA execution &amp; email confirmation</p>
-            <p>&bull; <strong>Within 24 Hours:</strong> Preliminary technical architecture review</p>
-            <p>&bull; <strong>Within 48 Hours:</strong> Milestone roadmap &amp; deliverable estimation</p>
-          </div>
-        </div>
-
-        <div>
-          <button
-            type="button"
-            onClick={() => {
-              setFormData({ name: '', email: '', phone: '', company: '', brief: '' });
-              setStatus('idle');
-            }}
-            className="px-6 py-2.5 rounded-full text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-md"
-          >
-            Submit Another Project Brief
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setFormData({
+              fullName: '',
+              email: '',
+              phone: '',
+              country: 'United States',
+              company: '',
+              service: servicesData[0].title,
+              budget: BUDGET_OPTIONS[0],
+              preferredMethod: COMMUNICATION_METHODS[0],
+              description: '',
+              honeypot: ''
+            });
+            setErrors({});
+            setStatus('idle');
+          }}
+          className="btn-secondary text-sm"
+        >
+          Send another enquiry
+        </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
-      
-      {/* 1. Project Type Selector */}
-      <div>
-        <div className="flex items-center justify-between mb-3">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-            1. Select Project Type <span className="text-red-500">*</span>
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      {status === 'error' && serverError && (
+        <div
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 p-4 flex items-start gap-3 text-sm text-red-800"
+        >
+          <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+          <div>
+            <p className="font-semibold">Unable to submit enquiry</p>
+            <p className="mt-0.5">{serverError}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Anti-bot honeypot */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website_url">Website</label>
+        <input
+          id="website_url"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData.honeypot}
+          onChange={handleChange('honeypot')}
+        />
+      </div>
+
+      <div className="space-y-5">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+          <span>01</span>
+          <span className="text-slate-300">/</span>
+          <span className="text-[#142B4A]">Your Contact Details</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="fullName" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+            Full name <span className="text-red-600">*</span>
           </label>
-          <span className="text-[11px] text-slate-400 font-semibold">
-            Choose closest match
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {projectTypes.map((pt) => {
-            const Icon = pt.icon;
-            const isSelected = projectType === pt.name;
-            return (
-              <button
-                key={pt.id}
-                type="button"
-                onClick={() => setProjectType(pt.name)}
-                className={`p-3.5 rounded-2xl text-left border transition-all flex items-start gap-3 cursor-pointer ${
-                  isSelected
-                    ? 'bg-indigo-50/80 border-indigo-600 ring-2 ring-indigo-500/20 shadow-sm'
-                    : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-                }`}
-              >
-                <div 
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${
-                    isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className={`text-xs font-bold truncate ${isSelected ? 'text-indigo-900' : 'text-slate-900'}`}>
-                    {pt.name}
-                  </div>
-                  <div className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">
-                    {pt.desc}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 2. Estimated Budget Selector */}
-      <div>
-        <div className="flex items-center justify-between mb-3">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-            <DollarSign className="w-3.5 h-3.5 text-indigo-600" />
-            <span>2. Estimated Budget Range (USD) <span className="text-red-500">*</span></span>
-          </label>
-          <span className="text-[11px] text-slate-400 font-semibold">
-            Helps scope right pod size
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-          {budgetTiers.map((b, idx) => {
-            const isSelected = budget === b.label;
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setBudget(b.label)}
-                className={`p-3 rounded-2xl text-center border transition-all cursor-pointer ${
-                  isSelected
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md ring-2 ring-indigo-500/30'
-                    : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                }`}
-              >
-                <div className={`text-xs font-extrabold ${isSelected ? 'text-white' : 'text-slate-900'}`}>
-                  {b.label}
-                </div>
-                <div className={`text-[10px] mt-0.5 ${isSelected ? 'text-indigo-100' : 'text-slate-400'}`}>
-                  {b.sub}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 3. Target Launch Timeline */}
-      <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-1.5">
-          <Calendar className="w-3.5 h-3.5 text-indigo-600" />
-          <span>3. Target Kickoff / Launch Timeline</span>
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {timelineOptions.map((t, idx) => {
-            const isSelected = timeline === t;
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setTimeline(t)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                  isSelected
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                    : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
-                }`}
-              >
-                {t}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 4. Client & Contact Details */}
-      <div className="pt-2 border-t border-slate-100">
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">
-          4. Contact Information &amp; Project Brief
-        </label>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
-              Full Name <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="e.g. Rachel Adams"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="text-sm py-2.5 px-3.5 rounded-xl"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
-              Work Email <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="email"
-              required
-              placeholder="rachel@enterprise.com"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="text-sm py-2.5 px-3.5 rounded-xl"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
-              Phone / WhatsApp (with Country Code)
-            </label>
-            <input
-              type="tel"
-              placeholder="+1 (555) 019-2834"
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="text-sm py-2.5 px-3.5 rounded-xl"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
-              Company / Organization
-            </label>
-            <input
-              type="text"
-              placeholder="e.g. Acme Health Corp"
-              value={formData.company}
-              onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-              className="text-sm py-2.5 px-3.5 rounded-xl"
-            />
-          </div>
+          <input
+            id="fullName"
+            type="text"
+            required
+            placeholder="Your full name"
+            value={formData.fullName}
+            onChange={handleChange('fullName')}
+            aria-invalid={Boolean(errors.fullName)}
+            aria-describedby={errors.fullName ? 'fullName-error' : undefined}
+          />
+          {errors.fullName && (
+            <p id="fullName-error" className="mt-1.5 text-xs text-red-600 font-medium">
+              {errors.fullName}
+            </p>
+          )}
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-600 mb-1">
-            Project Objectives &amp; Technical Requirements <span className="text-red-500">*</span>
+          <label htmlFor="email" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+            Business email <span className="text-red-600">*</span>
           </label>
-          <textarea
-            rows="4"
+          <input
+            id="email"
+            type="email"
             required
-            placeholder="Describe your current tech stack, key deliverables, architectural challenges, and any specific deadlines..."
-            value={formData.brief}
-            onChange={(e) => setFormData({ ...formData, brief: e.target.value })}
-            className="text-sm py-2.5 px-3.5 rounded-xl"
+            placeholder="name@company.com"
+            value={formData.email}
+            onChange={handleChange('email')}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
           />
+          {errors.email && (
+            <p id="email-error" className="mt-1.5 text-xs text-red-600 font-medium">
+              {errors.email}
+            </p>
+          )}
+        </div>
         </div>
 
-        {/* NDA Assurance Checkbox */}
-        <div className="pt-3">
-          <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-700 select-none">
-            <input
-              type="checkbox"
-              checked={requireNda}
-              onChange={(e) => setRequireNda(e.target.checked)}
-              className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer"
-            />
-            <span className="font-semibold">
-              Send signed mutual Non-Disclosure Agreement (NDA) with your initial response
-            </span>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div>
+          <label htmlFor="phone" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+            Phone number
           </label>
+          <input
+            id="phone"
+            type="tel"
+            placeholder="+1 (555) 010-2030"
+            value={formData.phone}
+            onChange={handleChange('phone')}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'phone-error' : undefined}
+          />
+          {errors.phone && (
+            <p id="phone-error" className="mt-1.5 text-xs text-red-600 font-medium">
+              {errors.phone}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="country" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+            Country <span className="text-red-600">*</span>
+          </label>
+          <select
+            id="country"
+            value={formData.country}
+            onChange={handleChange('country')}
+            aria-invalid={Boolean(errors.country)}
+          >
+            {COUNTRY_OPTIONS.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="company" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+            Company name
+          </label>
+          <input
+            id="company"
+            type="text"
+            placeholder="Company or organization"
+            value={formData.company}
+            onChange={handleChange('company')}
+          />
+        </div>
         </div>
       </div>
 
-      {/* Dual Submission Bar */}
-      <div className="pt-2 space-y-3">
+      <div className="pt-5 border-t border-slate-200/80 space-y-5">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+          <span>02</span>
+          <span className="text-slate-300">/</span>
+          <span className="text-[#142B4A]">Project Scope &amp; Requirements</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div>
+          <label htmlFor="service" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+            Service required <span className="text-red-600">*</span>
+          </label>
+          <select
+            id="service"
+            value={formData.service}
+            onChange={handleChange('service')}
+            aria-invalid={Boolean(errors.service)}
+          >
+            {servicesData.map((svc) => (
+              <option key={svc.slug} value={svc.title}>
+                {svc.title}
+              </option>
+            ))}
+            <option value="General / Multiple Services">General / Multiple Services</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="budget" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+            Estimated budget <span className="text-[#64748B] font-normal">(optional)</span>
+          </label>
+          <select id="budget" value={formData.budget} onChange={handleChange('budget')}>
+            {BUDGET_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="preferredMethod" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+            Preferred contact method
+          </label>
+          <select
+            id="preferredMethod"
+            value={formData.preferredMethod}
+            onChange={handleChange('preferredMethod')}
+          >
+            {COMMUNICATION_METHODS.map((method) => (
+              <option key={method} value={method}>
+                {method}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="description" className="block text-sm font-semibold text-[#142B4A] mb-1.5">
+          Project details <span className="text-red-600">*</span>
+        </label>
+        <textarea
+          id="description"
+          rows={5}
+          required
+          placeholder="Tell us about your business goals, key features or technical challenges, and target timeline..."
+          value={formData.description}
+          onChange={handleChange('description')}
+          aria-invalid={Boolean(errors.description)}
+          aria-describedby={errors.description ? 'description-error' : undefined}
+        />
+          {errors.description && (
+            <p id="description-error" className="mt-1.5 text-xs text-red-600 font-medium">
+              {errors.description}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="w-full py-4 rounded-full font-bold text-sm text-white shadow-xl transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
-          style={{
-            background: 'linear-gradient(135deg, #5c5de8 0%, #3b82f6 100%)',
-            boxShadow: '0 8px 24px rgba(92, 93, 232, 0.4)'
-          }}
+          className="btn-accent disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <Send className="w-4 h-4" />
-          <span>{status === 'submitting' ? 'Submitting Specifications...' : 'Submit Project Brief & Request Roadmap'}</span>
+          <span>{status === 'submitting' ? 'Sending enquiry...' : 'Send Enquiry'}</span>
         </button>
-
-        {/* WhatsApp Fast Channel */}
-        <button
-          type="button"
-          onClick={handleWhatsAppInstant}
-          className="w-full py-3 rounded-full font-bold text-xs text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all flex items-center justify-center gap-2 shadow-2xs"
-        >
-          <WhatsAppIcon size={16} />
-          <span>Send Brief Directly to Lead Architect via WhatsApp (&lt; 15 min reply)</span>
-        </button>
+        <p className="text-xs text-[#64748B]">
+          {brandConfig.contact.responseExpectation}
+        </p>
       </div>
-
-      {/* Response Guarantee Bar */}
-      <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-        <div className="flex items-center gap-2">
-          <Clock className="w-4 h-4 text-indigo-600 flex-shrink-0" />
-          <span><strong>Guaranteed SLA:</strong> 4-Hour Response &bull; 24-Hour Architecture Review &bull; 48-Hour Scope</span>
-        </div>
-        <div className="flex items-center gap-1.5 text-emerald-700 font-semibold text-[11px]">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <span>100% IP Ownership Guarantee</span>
-        </div>
-      </div>
-
     </form>
   );
 }
