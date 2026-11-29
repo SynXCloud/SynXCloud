@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_KEYWORDS } from '../../utils/seoSchemas';
 
+let lastTrackedPath = null;
+
 function setMetaTag(selector, attrName, attrVal, content) {
   let tag = document.querySelector(selector);
   if (!tag) {
@@ -83,6 +85,15 @@ export default function SEO({
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
+    }
+
+    if (lastTrackedPath === null) {
+      lastTrackedPath = normalizedPath;
+    } else if (lastTrackedPath !== normalizedPath) {
+      lastTrackedPath = normalizedPath;
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'PageView');
+      }
     }
 
     return () => {
