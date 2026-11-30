@@ -22,9 +22,11 @@ export const brandConfig = {
       "We review every enquiry carefully and typically reply within one business day."
   },
   socials: {
-    linkedin: "https://www.linkedin.com/company/synxcloud/",
+    linkedin: "https://www.linkedin.com/company/synxcloud.in/",
     facebook: "https://www.facebook.com/synxcloud.in/",
-    instagram: "https://www.instagram.com/synxcloud.in/"
+    instagram: "https://www.instagram.com/synxcloud.in/",
+    google: "https://g.page/r/CRSfP5UI0vJrEBM/review",
+    googleReview: "https://g.page/r/CRSfP5UI0vJrEBM/review"
   },
   team: [
     {

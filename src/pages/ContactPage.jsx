@@ -16,7 +16,7 @@ import MobileAutoCarousel from '../components/common/MobileAutoCarousel';
 import ProjectEnquiryForm from '../components/common/ProjectEnquiryForm';
 import ContactWelcomeCard from '../components/contact/ContactWelcomeCard';
 import { brandConfig } from '../data/siteContent';
-import { WhatsAppIcon } from '../components/common/SocialIcons';
+import { WhatsAppIcon, GoogleIcon } from '../components/common/SocialIcons';
 
 const NEXT_STEPS = [
   {
@@ -203,6 +203,31 @@ export default function ContactPage() {
                       </div>
                     </div>
                     <ArrowUpRight className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                  </a>
+
+                  <a
+                    href={brandConfig.socials.googleReview}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 rounded-xl bg-white border border-slate-200/90 px-3.5 py-3 hover:border-amber-400 hover:shadow-xs transition-all group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0">
+                        <GoogleIcon size={18} />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[11px] font-bold uppercase tracking-wide text-slate-700">
+                            Google Reviews
+                          </span>
+                          <span className="text-amber-400 text-xs tracking-tighter">★★★★★</span>
+                        </div>
+                        <div className="font-semibold text-[#142B4A] group-hover:text-[#2563EB] text-xs">
+                          Check Us Out on Google
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#64748B] group-hover:text-[#2563EB] flex-shrink-0" />
                   </a>
 
                   <div className="flex items-center gap-3 rounded-xl bg-white border border-slate-200/90 px-3.5 py-3">

@@ -82,7 +82,8 @@ function buildRouteEntries() {
           sameAs: [
             brandConfig.socials.linkedin,
             brandConfig.socials.facebook,
-            brandConfig.socials.instagram
+            brandConfig.socials.instagram,
+            brandConfig.socials.googleReview
           ],
           serviceType: [
             'Custom Software Development',
@@ -213,7 +214,8 @@ function buildRouteEntries() {
             sameAs: [
               brandConfig.socials.linkedin,
               brandConfig.socials.facebook,
-              brandConfig.socials.instagram
+              brandConfig.socials.instagram,
+              brandConfig.socials.googleReview
             ],
             founder: brandConfig.team.map((m) => ({
               '@type': 'Person',

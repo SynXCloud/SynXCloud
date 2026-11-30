@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote, Star, ArrowRight } from 'lucide-react';
 import Reveal from '../common/Reveal';
+import { GoogleIcon } from '../common/SocialIcons';
+import { brandConfig } from '../../data/siteContent';
 import { clientReviewsData, reviewsConfig } from '../../data/reviewsData';
 
 const REVIEW_INTERVAL_MS = 6000;
@@ -48,23 +50,36 @@ export default function ClientReviewsSection() {
             )}
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous review"
-              className="w-10 h-10 rounded-lg border border-slate-200 bg-white text-[#142B4A] hover:border-[#2563EB] hover:text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer"
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={brandConfig.socials.googleReview}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:shadow-xs text-xs font-semibold text-[#142B4A] transition-all group"
             >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next review"
-              className="w-10 h-10 rounded-lg border border-slate-200 bg-white text-[#142B4A] hover:border-[#2563EB] hover:text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
+              <GoogleIcon size={16} />
+              <span>Review us on Google</span>
+              <span className="text-amber-500 font-bold">★★★★★</span>
+            </a>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous review"
+                className="w-10 h-10 rounded-lg border border-slate-200 bg-white text-[#142B4A] hover:border-[#2563EB] hover:text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next review"
+                className="w-10 h-10 rounded-lg border border-slate-200 bg-white text-[#142B4A] hover:border-[#2563EB] hover:text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
           </div>
           </div>
         </Reveal>

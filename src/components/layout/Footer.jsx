@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Globe, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import { brandConfig, globalMarketsSummary } from '../../data/siteContent';
 import { servicesData } from '../../data/servicesData';
-import { LinkedinIcon, FacebookIcon, InstagramIcon, WhatsAppIcon } from '../common/SocialIcons';
+import { LinkedinIcon, FacebookIcon, InstagramIcon, GoogleIcon, WhatsAppIcon } from '../common/SocialIcons';
 
 const COMPANY_LINKS = [
   { label: 'Home', to: '/' },
@@ -101,6 +101,16 @@ export default function Footer() {
                 className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#E4405F] text-white flex items-center justify-center transition-colors"
               >
                 <InstagramIcon size={16} />
+              </a>
+              <a
+                href={brandConfig.socials.googleReview}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="SynXcloud Consultancy Services on Google"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white text-white flex items-center justify-center transition-colors group"
+                title="Google Reviews"
+              >
+                <GoogleIcon size={16} />
               </a>
               <a
                 href={brandConfig.contact.whatsappUrl}
