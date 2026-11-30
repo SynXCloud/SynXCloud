@@ -134,6 +134,11 @@ export default function AboutPage() {
           addressRegion: 'West Bengal',
           addressCountry: 'IN'
         },
+        sameAs: [
+          brandConfig.socials.linkedin,
+          brandConfig.socials.facebook,
+          brandConfig.socials.instagram
+        ],
         founder: brandConfig.team.map((m) => ({
           '@type': 'Person',
           name: m.name,

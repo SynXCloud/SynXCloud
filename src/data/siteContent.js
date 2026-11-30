@@ -23,7 +23,8 @@ export const brandConfig = {
   },
   socials: {
     linkedin: "https://www.linkedin.com/company/synxcloud/",
-    facebook: "https://www.facebook.com/people/Synxcloud/61589674294047/"
+    facebook: "https://www.facebook.com/synxcloud.in/",
+    instagram: "https://www.instagram.com/synxcloud.in/"
   },
   team: [
     {

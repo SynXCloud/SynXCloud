@@ -79,6 +79,11 @@ function buildRouteEntries() {
             addressCountry: 'IN'
           },
           areaServed: ['Kolkata', 'West Bengal', 'India', 'US', 'GB', 'CA', 'AU', 'AE', 'SG', 'DE'],
+          sameAs: [
+            brandConfig.socials.linkedin,
+            brandConfig.socials.facebook,
+            brandConfig.socials.instagram
+          ],
           serviceType: [
             'Custom Software Development',
             'Web Development',
@@ -205,6 +210,11 @@ function buildRouteEntries() {
               addressRegion: 'West Bengal',
               addressCountry: 'IN'
             },
+            sameAs: [
+              brandConfig.socials.linkedin,
+              brandConfig.socials.facebook,
+              brandConfig.socials.instagram
+            ],
             founder: brandConfig.team.map((m) => ({
               '@type': 'Person',
               name: m.name,
