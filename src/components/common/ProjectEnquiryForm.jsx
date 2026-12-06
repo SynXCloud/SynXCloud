@@ -147,6 +147,9 @@ export default function ProjectEnquiryForm({ initialService = '', initialPackage
       });
 
       if (response && response.status >= 200 && response.status < 300) {
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead');
+        }
         setStatus('success');
       } else {
         throw new Error('Unexpected response from email delivery service.');
