@@ -218,11 +218,11 @@ export default function HomePage() {
                 initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: prefersReduced ? 0 : 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 pt-1"
+                className="flex flex-nowrap sm:flex-wrap items-center justify-center lg:justify-start gap-2 min-[380px]:gap-2.5 sm:gap-3.5 pt-1"
               >
                 <Link
                   to="/contact"
-                  className="btn-primary group w-full sm:w-auto justify-center !px-3 !py-2.5 sm:!px-5 sm:!py-3 text-[12.5px] sm:text-sm whitespace-nowrap shadow-[0_10px_24px_-8px_rgba(20,43,74,0.35)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(37,99,235,0.42)] transition-all duration-200"
+                  className="btn-primary group justify-center gap-1.5 sm:gap-2 px-3.5 min-[380px]:px-4 sm:px-5 py-2.5 sm:py-3 text-[12px] min-[380px]:text-[13px] sm:text-sm whitespace-nowrap shadow-[0_10px_24px_-8px_rgba(20,43,74,0.35)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(37,99,235,0.42)] transition-all duration-200"
                 >
                   <span className="sm:hidden">Discuss Project</span>
                   <span className="hidden sm:inline">Discuss Your Project</span>
@@ -230,7 +230,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   to="/projects"
-                  className="btn-secondary group w-full sm:w-auto justify-center !px-3 !py-2.5 sm:!px-5 sm:!py-3 text-[12.5px] sm:text-sm whitespace-nowrap bg-white/95 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-10px_rgba(20,43,74,0.18)] transition-all duration-200"
+                  className="btn-secondary group justify-center gap-1.5 sm:gap-2 px-3.5 min-[380px]:px-4 sm:px-5 py-2.5 sm:py-3 text-[12px] min-[380px]:text-[13px] sm:text-sm whitespace-nowrap bg-white/95 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-10px_rgba(20,43,74,0.18)] transition-all duration-200"
                 >
                   <span className="sm:hidden">Explore Work</span>
                   <span className="hidden sm:inline">Explore Our Work</span>
