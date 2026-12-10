@@ -19,7 +19,7 @@ import {
   DeliveryMethodologyExplorer
 } from '../components/about/AboutInteractivePanels';
 import { brandConfig } from '../data/siteContent';
-import { LinkedinIcon } from '../components/common/SocialIcons';
+// import { LinkedinIcon } from '../components/common/SocialIcons';
 
 const CORE_VALUES = [
   {
@@ -73,6 +73,7 @@ function CoreValueCard({ val }) {
   );
 }
 
+/*
 function TeamMemberCard({ member, isDuplicate = false, isMobileSlide = false }) {
   const imageBlock = (
     <div className="aspect-[4/5] bg-[#525c69] overflow-hidden border-b border-slate-200">
@@ -116,6 +117,7 @@ function TeamMemberCard({ member, isDuplicate = false, isMobileSlide = false }) 
     </div>
   );
 }
+*/
 
 export default function AboutPage() {
   const aboutSchema = [
@@ -184,9 +186,9 @@ export default function AboutPage() {
                   <span>Start a Project</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a href="#leadership" className="btn-secondary w-full sm:w-auto justify-center">
+                {/* <a href="#leadership" className="btn-secondary w-full sm:w-auto justify-center">
                   <span>Meet Founding Team</span>
-                </a>
+                </a> */}
               </div>
             </Reveal>
 
@@ -348,7 +350,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Verified Founding Team */}
+      {/* Verified Founding Team (temporarily commented out)
       <section id="leadership" className="py-12 sm:py-18 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -396,6 +398,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      */}
 
       {/* CTA */}
       <section className="bg-[#142B4A] text-white py-14 sm:py-16">

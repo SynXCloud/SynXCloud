@@ -36,7 +36,7 @@ export function MobileSnapServices({ services }) {
       <div
         ref={scrollerRef}
         onScroll={handleScroll}
-        className="no-scrollbar flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 py-1 touch-pan-x"
+        className="no-scrollbar flex gap-3.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory -mx-4 px-4 py-1 touch-auto"
         aria-label="Core services swipe deck"
       >
         {services.map((service) => (

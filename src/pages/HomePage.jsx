@@ -115,7 +115,7 @@ export default function HomePage() {
       />
 
       {/* 1. Hero Section */}
-      <section className="relative overflow-x-clip bg-gradient-to-br from-white via-[#F6FAFF] to-[#EAF2FF] -mt-20 pt-23 sm:pt-32 lg:pt-34 pb-10 sm:pb-16 lg:pb-20">
+      <section className="relative overflow-x-clip bg-gradient-to-br from-white via-[#F6FAFF] to-[#EAF2FF] -mt-20 pt-26 sm:pt-32 lg:pt-34 pb-10 sm:pb-16 lg:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(37,99,235,0.12),transparent_52%),radial-gradient(circle_at_78%_38%,rgba(59,130,246,0.11),transparent_55%)]"
@@ -124,19 +124,6 @@ export default function HomePage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-5 sm:gap-y-7 lg:gap-x-8 lg:gap-y-5 items-center">
             <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end text-center lg:text-left space-y-3.5 sm:space-y-5 lg:space-y-6">
-              {/* Eye-catching mobile & tablet trust badge (hidden on lg desktop to keep desktop crisp) */}
-              <motion.div
-                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:hidden flex justify-center"
-              >
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-[#BFDBFE] shadow-[0_6px_18px_-6px_rgba(37,99,235,0.22)] text-[11px] font-bold tracking-wide text-[#142B4A]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
-                  <span>Custom Software &middot; Web &middot; AI &middot; Cloud</span>
-                </span>
-              </motion.div>
-
               <h1 className="font-display text-[1.72rem] min-[400px]:text-[1.92rem] sm:text-4xl lg:text-[2.6rem] xl:text-[2.95rem] font-extrabold text-[#142B4A] tracking-tight leading-[1.15] sm:leading-[1.14] max-w-[350px] sm:max-w-[560px] mx-auto lg:mx-0">
                 <span className="lg:block">
                   {LINE_ONE_WORDS.map((word, idx) => (

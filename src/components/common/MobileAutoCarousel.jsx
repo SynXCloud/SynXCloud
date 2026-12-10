@@ -118,6 +118,18 @@ export default function MobileAutoCarousel({
     }, 2000);
   };
 
+  const handlePointerEnter = (e) => {
+    if (e.pointerType === 'mouse') {
+      handleInteractionStart();
+    }
+  };
+
+  const handlePointerLeave = (e) => {
+    if (e.pointerType === 'mouse') {
+      handleInteractionEnd();
+    }
+  };
+
   const isDark = variant === 'dark';
 
   return (
@@ -126,11 +138,13 @@ export default function MobileAutoCarousel({
         ref={trackRef}
         onTouchStart={handleInteractionStart}
         onTouchEnd={handleInteractionEnd}
+        onTouchCancel={handleInteractionEnd}
         onPointerDown={handleInteractionStart}
         onPointerUp={handleInteractionEnd}
-        onMouseEnter={handleInteractionStart}
-        onMouseLeave={handleInteractionEnd}
-        className="no-scrollbar flex gap-4 overflow-x-auto -mx-4 px-4 py-1 touch-pan-x"
+        onPointerCancel={handleInteractionEnd}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        className="no-scrollbar flex gap-4 overflow-x-auto overscroll-x-contain -mx-4 px-4 py-1 touch-auto"
         aria-label={ariaLabel}
       >
         {items.map((item, idx) => (
